@@ -1,9 +1,9 @@
 [settings]
 self_update.auto = true
+tool_update.self_update_first = true
 tool_update.global_auto = "12h"
 experimental = true
 registry_floating = true
-trusted_config_paths = ["/"]
 age.key_file = "~/.ssh/id_ed25519"
 dotfiles.root = "~/Projects/bootstrap/home"
 dotfiles.default_mode = "copy"
@@ -20,6 +20,9 @@ HK_MISE = 1
 UV_PREVIEW = 1
 JUST_UNSTABLE = 1
 
+GITLAB_HOST = "gitlab.chenn.dev"
+
+
 [bootstrap.repos]
 # use the https remote so that initial bootstrap can clone the repo without ~/.ssh dotfiles on disk
 "~/Projects/bootstrap" = { url = "https://github.com/chrishenn/bootstrap.git" }
@@ -27,21 +30,21 @@ JUST_UNSTABLE = 1
 [dotfiles]
 "~/.bash_aliases" = { mode = "symlink", variants = [{ os = "linux" }] }
 "~/.bashrc" = { mode = "symlink", variants = [{ os = "linux" }] }
-"~/.config/Code/User" = {}
-"~/.config/Kvantum" = {}
-"~/.config/Proton" = {}
 "~/.config/atuin/config.toml" = {}
 "~/.config/bottom/bottom.toml" = {}
+"~/.config/Code/User" = {}
 "~/.config/dolphinrc" = {}
 "~/.config/easyeffects" = {}
 "~/.config/fnox/config.toml" = { mode = "symlink" }
 "~/.config/ghostty" = { mode = "symlink" }
 "~/.config/glab-cli" = {}
 "~/.config/input-remapper-2" = {}
+"~/.config/Kvantum" = {}
 "~/.config/mbx/config.toml" = { mode = "symlink" }
 "~/.config/mise/" = { mode = "symlink-each" }
 "~/.config/no-show-user-motd" = {}
 "~/.config/nushell/config.nu" = {}
+"~/.config/Proton" = {}
 "~/.config/rc/config.toml" = { mode = "template" }
 "~/.config/scoop/config.json" = { mode = "template", variants = [{ os = "windows" }] }
 "~/.config/soar" = { mode = "symlink" }
@@ -64,9 +67,9 @@ JUST_UNSTABLE = 1
 "~/.yt-dlp/config" = {}
 "~/.zprofile" = {}
 "~/.zshrc" = {}
-"~/gclone.sh" = {}
-"~/justfile" = {}
 "~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1" = { mode = "copy", variants = [{ os = "windows" }] }
+"~/gclone.sh" = {}
+"~/justfile" = { mode = "symlink" }
 
 "~/.ssh/authorized_keys" = { depends = ["~/.config/fnox/config.toml"], mode = "fnox" }
 "~/.ssh/known_hosts" = { depends = ["~/.config/fnox/config.toml"], mode = "fnox" }
@@ -85,14 +88,38 @@ source = "~/Projects/bootstrap/home/.config/gh"
 variants = [{ os = "linux", target = "~/.config/gh" }, { os = "windows", target = "~/AppData/Roaming/Github CLI/" }]
 
 [tasks]
+
 [tasks.apply]
 alias = "a"
-run = "mise dot apply -y"
+run = "mise dot apply"
 
 [tasks.boot]
-alias = "b"
-run = "mise bootstrap --skip-dirty"
+run = "mise bootstrap --skip-dirty --update"
 
 [tasks.pkg]
 alias = "p"
 run = "mise bootstrap packages"
+
+[tasks.check]
+alias = "c"
+description = "run project linters declared in hk.pkl in 'check' mode"
+run = "hk check --all"
+dir = "{{cwd}}"
+
+[tasks.fix]
+alias = "f"
+description = "run project formatters declared in hk.pkl in 'fix' mode"
+run = "hk fix --all"
+dir = "{{cwd}}"
+
+[tasks.sync]
+alias = "s"
+description = "git: sync local changes to remote"
+usage = 'arg "<msg>" default="sync"'
+run = 'git add -A && git commit -am "{{usage.msg}}" || true && git pull && git push'
+dir = "{{cwd}}"
+
+[tasks.fix_sync]
+alias = "fs"
+description = "fix and sync changes to remote"
+run = [{ task = "fix" }, { task = "sync" }]

@@ -16,13 +16,13 @@ btop = "*"
 [packages.signal]
 url = "https://updates.signal.org/desktop/signal-desktop.AppImage"
 version_command = "curl -qfsSL https://api.github.com/repos/signalapp/signal-desktop/releases/latest | jq -r '.tag_name'"
-version = "8.33.0"
+version = "8.38.0"
 
 # version_command = "curl -qfsSLI https://api.fluxer.app/dl/desktop/stable/linux/x64/latest/appimage | rg 'fluxer-stable-(.*)-x86_64.AppImage' -or '$1'"
 [packages.fluxer]
 url = "https://api.canary.fluxer.app/dl/desktop/canary/linux/x64/latest/appimage"
 version_command = "curl -qfsSLI https://api.canary.fluxer.app/dl/desktop/canary/linux/x64/latest/appimage | rg 'Fluxer.*Canary-(.*)-linux-x86_64.AppImage' -or '$1'"
-version = "2026.1101.102914"
+version = "2026.1209.174130"
 
 [packages.kicad]
 url = "https://mirrors.mit.edu/kicad/appimage/stable/kicad-{version}-x86_64.AppImage.tar"
@@ -45,12 +45,12 @@ version = "1.143.17232"
 [packages.prusaslicer]
 github = "sarrchri/PrusaSlicer.AppImage"
 asset_pattern = "PrusaSlicer-*-anylinux-x86_64.AppImage"
-version = "2.9.6-5@2026-10-21_1792586224"
+version = "2.9.7-1@2026-11-21_1795273389"
 
 [packages.handy]
 github = "cjpais/handy"
 asset_pattern = "Handy_*_amd64.AppImage"
-version = "0.10.0"
+version = "0.10.3"
 
 [packages.caligula]
 github = "ifd3f/caligula"
@@ -64,18 +64,18 @@ version = "2026.9.1"
 
 [packages.jellybox]
 github = "avdept/jellyboxplayer"
-asset_pattern = "jellybox-linux-x86_64.AppImage"
-version = "2.11.1"
+asset_pattern = "JellyBox-x86_64.AppImage"
+version = "2.13.0"
 
 [packages.termix]
 github = "termix-ssh/termix"
 asset_pattern = "termix_linux_x64_appimage.AppImage"
-version = "26.11.0"
+version = "26.12.0"
 
 [packages.navibeat]
 github = "nenadjokic/navibeat-linux"
 asset_pattern = "NaviBeat-linux-x86_64.AppImage"
-version = "1.0.61"
+version = "1.0.102"
 
 [packages.psysonic]
 github = "Psysonic/psysonic"
@@ -85,19 +85,28 @@ version = "app-v1.56.0"
 [packages.inlark]
 github = "inlark/inlark"
 asset_pattern = "inlark-*-x86_64.AppImage"
-version = "0.6.1"
+version = "0.8.0"
 
 [packages.yapfast]
 github = "yapfast/yapfast"
 asset_pattern = "Yapfast-*-x86_64.AppImage"
-version = "0.2.0"
+version = "0.5.0"
 
 [packages.tuma]
 github = "MorrisKM/Tuma"
 asset_pattern = "Tuma_*_amd64.AppImage"
-version = "1.4.0"
+version = "1.6.0"
 
 [packages.backtickle]
 github = "masud90/backtickle"
 asset_pattern = "Backtickle_*_amd64.AppImage"
-version = "0.2.1"
+version = "0.2.2"
+
+[packages.stash]
+github = "itsmeares/staaash"
+asset_pattern = "Staaash-Desktop-*-x86_64.AppImage"
+
+#[packages.bw]
+#github = "bitwarden/clients"
+#asset_pattern = "oss-Bitwarden-*-x86_64.AppImage"
+#tag_pattern = "desktop-v*"

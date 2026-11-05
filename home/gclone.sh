@@ -108,24 +108,16 @@ function main {
 
 	# gh login if not logged in
 	if ! gh auth status &>/dev/null; then
-		if [ "$OP_SERVICE_ACCOUNT_TOKEN" = "" ]; then
-			"$(op read op://homelab/svc/bash)"
-		fi
-		if [ "$OP_SERVICE_ACCOUNT_TOKEN" = "" ]; then
-			echo 'error: OP_SERVICE_ACCOUNT_TOKEN is empty or unset'
-			return 1
-		fi
-		echo "$(op read 'op://homelab/github/credential')" | gh auth login -h "$host" -p ssh --with-token --skip-ssh-key
-		if ! gh auth status &>/dev/null; then
-			echo 'error: gh auth login failed'
+		if [ "$GITHUB_TOKEN" = "" ]; then
+			echo 'error: GITHUB_TOKEN is empty or unset, and gh auth status returned false'
 			return 1
 		fi
 	fi
 
 	# my github ssh key. note: an out of date ssh keyfile with an old key will not be updated if it exists
 	if ! test -f "$ssh_keyf"; then
-		op read "op://homelab/dkey/public key" -o "$ssh_keyf.pub" -f
-		op read "op://homelab/dkey/private key?ssh-format=openssh" -o "$ssh_keyf" -f
+		fnox export FNOX_AGE_KEY_PUBLIC -o "$ssh_keyf.pub" -f
+		fnox export FNOX_AGE_KEY -o "$ssh_keyf" -f
 		chmod 600 "$ssh_keyf"
 	fi
 

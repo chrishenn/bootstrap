@@ -8,6 +8,6 @@ progress = true
 [[aliases]]
 name = "wasabi"
 endpoint = "https://s3.us-east-1.wasabisys.com"
-access_key = "{{exec(command='mise exec op -- op read op://homelab/wasabi/access_key')}}"
-secret_key = "{{exec(command='mise exec op -- op read op://homelab/wasabi/secret_key')}}"
+access_key = "{{exec(command='mise exec fnox -- fnox get WASABI_ACCESS_KEY')}}"
+secret_key = "{{exec(command='mise exec fnox -- fnox get WASABI_SECRET_KEY')}}"
 region = "us-east-1"

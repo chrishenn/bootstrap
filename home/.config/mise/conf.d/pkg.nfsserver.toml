@@ -1,10 +1,35 @@
+# nfsv4 server
+
 [bootstrap.files."/etc/exports"]
 content = """
-/var/mnt/f 192.168.1.0/24(rw,async,insecure,no_subtree_check,no_root_squash,mp)
-/var/mnt/h 192.168.1.0/24(rw,async,insecure,no_subtree_check,no_root_squash,mp)
-/var/mnt/k 192.168.1.0/24(rw,async,insecure,no_subtree_check,no_root_squash,mp)
-/var/mnt/r 192.168.1.0/24(rw,async,insecure,no_subtree_check,no_root_squash,mp)
+/var/mnt   192.168.1.0/24(fsid=0)
+/var/mnt/f 192.168.1.0/24(rw,async,nohide,insecure,no_subtree_check,mp)
+/var/mnt/h 192.168.1.0/24(rw,async,nohide,insecure,no_subtree_check,mp)
+/var/mnt/k 192.168.1.0/24(rw,async,nohide,insecure,no_subtree_check,mp)
+/var/mnt/r 192.168.1.0/24(rw,async,nohide,insecure,no_subtree_check,mp)
 """
+owner = "root"
+group = "root"
+mode = "0644"
+notify = ["nfs-server"]
+
+[bootstrap.files."/etc/nfs.conf"]
+# nfsv4 only: this turns off nfsv3
+source = "nfs.conf"
+owner = "root"
+group = "root"
+mode = "0644"
+notify = ["nfs-server"]
+
+[bootstrap.directories."/etc/systemd/system/nfs-mountd.service.d"]
+
+[bootstrap.files."/etc/systemd/system/nfs-mountd.service.d/override.conf"]
+# nfsv4 only: nfs-mountd does not handle network connections like in v3, but is required for other stuff
+content = '''
+[Service]
+ExecStart=
+ExecStart=/usr/sbin/rpc.mountd --no-tcp --no-udp
+'''
 owner = "root"
 group = "root"
 mode = "0644"
@@ -12,3 +37,12 @@ notify = ["nfs-server"]
 
 [bootstrap.services]
 nfs-server = { enabled = true, on_change = "reload_or_restart", state = "running" }
+# nfsv4 only: these svcs are required for nfsv3 but not v4
+rpc-statd = { enabled = false, state = "stopped", masked = true }
+rpcbind = { enabled = false, state = "stopped", masked = true }
+"rpcbind.socket" = { enabled = false, state = "stopped", masked = true }
+
+# todo; this is a workaround because mise doesn't know how to handle the systemd nfs-mountd.service.d/override file
+# https://github.com/jdx/mise/blob/0ef4f855bc93ebcc8524b86463d1290420eed31f/crates/mise-system/src/services.rs#L307
+[bootstrap.hooks.final]
+run = 'sudo systemctl restart nfs-mountd'

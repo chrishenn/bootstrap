@@ -58,3 +58,5 @@
     required = true
 [commit]
     verbose = true
+[includeIf "gitdir:~/Projects/bootstrap/"]
+    path = ~/Projects/bootstrap/.gitconfig

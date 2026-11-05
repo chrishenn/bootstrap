@@ -1,0 +1,69 @@
+# chrome repo
+[bootstrap.files."/etc/yum.repos.d/google-chrome.repo"]
+content = """
+[google-chrome]
+name = google-chrome
+baseurl = https://dl.google.com/linux/chrome/rpm/stable/x86_64
+enabled = 1
+gpgcheck = 1
+gpgkey = https://dl.google.com/linux/linux_signing_key.pub
+"""
+owner = "root"
+group = "root"
+mode = "0644"
+phase = "pre-packages"
+
+# protonvpn repo
+[bootstrap.files."/etc/yum.repos.d/protonvpn-stable.repo"]
+content = """
+[protonvpn-fedora-stable]
+name = ProtonVPN Fedora Stable repository
+baseurl = https://repo.protonvpn.com/fedora-$releasever-stable
+enabled = 1
+gpgcheck = 1
+repo_gpgcheck = 0
+skip_if_unavailable = true
+gpgkey = https://repo.protonvpn.com/fedora-$releasever-stable/public_key.asc
+"""
+owner = "root"
+group = "root"
+mode = "0644"
+phase = "pre-packages"
+
+# 1password repo
+[bootstrap.files."/etc/yum.repos.d/1password.repo"]
+content = """
+[1password]
+name=1Password Stable Channel
+baseurl=https://downloads.1password.com/linux/rpm/stable/$basearch
+enabled=1
+
+# [1password]
+# name=1Password Beta Channel
+# baseurl=https://downloads.1password.com/linux/rpm/beta/$basearch
+# enabled=1
+
+# [1password]
+# name=1Password Edge Channel
+# baseurl=https://downloads.1password.com/linux/rpm/edge/$basearch
+# enabled=1
+"""
+owner = "root"
+group = "root"
+mode = "0644"
+phase = "pre-packages"
+
+# zen browser repo
+[bootstrap.files."/etc/yum.repos.d/zen-browser.repo"]
+content = """
+[zen-browser]
+name=Zen Browser
+baseurl=https://xins3c.github.io/zen-browser-rpm
+enabled=1
+gpgcheck=1
+gpgkey=https://xins3c.github.io/zen-browser-rpm/RPM-GPG-KEY-zen-browser
+"""
+owner = "root"
+group = "root"
+mode = "0644"
+phase = "pre-packages"

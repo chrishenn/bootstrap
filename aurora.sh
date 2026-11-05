@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# fedora atomic (universalblue/aurora) init config
+# fedora atomic (universalblue/aurora) manual init config steps
 
 sdir=$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]:-$0}")")
 
@@ -35,20 +35,15 @@ function installs {
 }
 
 function mise_init {
-	export DOT_ENV='["aurora", "nfsclient", "pwr", "stime"]'
-	curl https://raw.githubusercontent.com/chrishenn/bootstrap/main/init.sh | bash
+	export MISE_ENV=aurora_set
+	bash <(curl https://raw.githubusercontent.com/chrishenn/bootstrap/main/init.sh)
 	mise i
 	soar apply -y
 }
 
 function gclone {
-	# depends on ("git" "gh" "jq" "tr" "awk" "ssh" "op" "parallel")
+	# depends on ("git" "gh" "jq" "tr" "awk" "ssh" "mise" "parallel")
 	# mise bootstrap could do this, but for initial (unsafe) clones this is much faster
 	sudo chmod +x ~/gclone.sh
 	~/gclone.sh
-}
-
-function zentool_init {
-	mise exec -C ~/Projects/zentool -- mise run build release
-	mise exec -C ~/Projects/zentool -- sudo target/out/zentool install
 }

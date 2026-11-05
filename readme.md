@@ -2,7 +2,7 @@
 
 A mise bootstrap project providing my dotfiles, and bootstrap profiles for various machines and roles.
 
-All profiles require a service account token for 1password-cli to render my secrets to disk.
+All profiles require an age identity for fnox to render secrets.
 
 Can be used for {linux,windows} x {desktop,server}, and/or in conjunction with my other windows bootstrapping projects:
 
@@ -15,9 +15,11 @@ Can be used for {linux,windows} x {desktop,server}, and/or in conjunction with m
 
 ## usage
 
+linux
+
 ```bash
 # required for bootstrapping secrets
-export OP_SERVICE_ACCOUNT_TOKEN=<key>
+export FNOX_AGE_KEY=<key>
 
 # required becase init.sh calls `mise bootstrap --save-env`
 # aurora desktop profile group (fedora atomic)
@@ -31,12 +33,13 @@ export MISE_ENV=vps0_set
 bash <(curl https://raw.githubusercontent.com/chrishenn/bootstrap/main/init.sh)
 ```
 
+windows
+
 ```pwsh
 # required for bootstrapping secrets
-$env:OP_SERVICE_ACCOUNT_TOKEN = "<key>"
+$env:FNOX_AGE_KEY = "<key>"
 
-# profiles 'windows,nvgpu,amdcpu' active
-$env:MISE_ENV = 'nvgpu,amdcpu'
+# automatic profile 'windows' active
 irm https://raw.githubusercontent.com/chrishenn/bootstrap/main/init.ps1 | iex
 
 # Run with flag `hw_auto` to auto-detect supported hardware types and activate matching mise profiles
@@ -52,9 +55,6 @@ iex "& {$(irm https://raw.githubusercontent.com/chrishenn/bootstrap/main/init.ps
 - add bootstrap for windows server
 - bootstrap windows with 'mise bootstrap remote'
 - bootstrap vps0 with root user account, setting up 'chris' user and ssh login
-- write a vfox package(?) or a homebrew cask for firefox
-- write a vfox package(?) or a homebrew cask for chrome
-- write a vfox package(?) or a homebrew cask for zen-browser
 
 ## notes
 
@@ -73,6 +73,13 @@ github caches downloads, so check if the server-side cache is expired when you'r
 ```bash
 curl https://raw.githubusercontent.com/chrishenn/bootstrap/main/init.sh > tmp.bash
 cat tmp.bash
+```
+
+mise clones the bootstrap repo with https, setting an https git remote, which cannot accept pushes. To set an ssh url
+for pushes: (update: I also did this with an includeif in ~/.gitconfig)
+
+```bash
+git remote set-url --push origin git@github.com:chrishenn/bootstrap.git
 ```
 
 ## ref

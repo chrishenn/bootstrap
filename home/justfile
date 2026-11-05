@@ -1,4 +1,4 @@
-vps0ip := `op read "op://homelab/vps0/ip"`
+vps0ip := '${VPS0_IP}'
 
 # update dotfiles
 dot:
@@ -8,13 +8,9 @@ dot:
 boot:
     mise bootstrap -C ~/Projects/bootstrap --skip-dirty -y
 
-# sync secrets to age home-level config
-ss:
-    fnox sync -p age -c ~/.config/fnox/config.toml
-
 # ssh targets
 _pty(flag) := if flag == "true" {"-t"} else {""}
-_cmd(dir) := f"$(op read op://homelab/svc/bash) && cd {{ dir }} && exec bash -l"
+_cmd(dir) := f"cd {{ dir }} && exec bash -l"
 
 _ssh usr ip port cmd pty='true':
     ssh {{ usr }}@{{ ip }} -p {{ port }} {{ _pty(pty) }} "{{ cmd }}"

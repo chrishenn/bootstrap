@@ -46,7 +46,7 @@ alias rol='sudo rpm-ostree apply-live'
 # todo: for these below, allow overrides for env-vars and pat token paths
 
 function ghlogin {
-    echo $(op read "op://homelab/github/credential") | gh auth login -h github.com -p ssh --skip-ssh-key --with-token
+    echo ${GITHUB_TOKEN} | gh auth login -h github.com -p ssh --skip-ssh-key --with-token
 }
 
 function newrepo {
@@ -61,7 +61,8 @@ function newrepo {
 # todo: for these below, add checks for the env-vars they rely on
 
 function glogin {
-	glab auth login --hostname $GITLAB_HOST -g ssh -a $GITLAB_HOST -p https --token $(op read "op://homelab/gitlab/pat")
+    local host=gitlab.chenn.dev
+	glab auth login --hostname ${host} -g ssh -a ${host} -p https --token ${GITLAB_TOKEN}
 }
 
 function gnewrepo {
@@ -91,7 +92,7 @@ function bauth {
 }
 
 function blogin {
-	berg auth login --token $(op read "op://homelab/forgejo/pat")
+	berg auth login --token ${FORGEJO_TOKEN}
 }
 
 function bnewrepo {
@@ -109,7 +110,8 @@ function bnewrepo {
 }
 
 function flogin {
-    fj auth add-key $BERG_USR $(op read "op://homelab/forgejo/pat") -H $BERG_BASE_URL
+    local host=forgejo.henn.dev
+    fj auth add-key chris ${FORGEJO_TOKEN} -H ${host}
 }
 
 function fnewrepo {
@@ -121,5 +123,6 @@ function fnewrepo {
 }
 
 function dlogin_gitlab {
-	echo $(op read "op://homelab/gitlab/pat") | docker login -u chris  $(op read "op://homelab/gitlab/host") --password-stdin
+    local host=gitlab.chenn.dev
+	echo ${GITLAB_TOKEN} | docker login -u chris ${host} --password-stdin
 }

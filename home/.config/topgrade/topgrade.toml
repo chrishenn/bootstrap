@@ -51,7 +51,7 @@ disable = [
 assume_yes = true
 
 # Do not ask to retry failed steps (default: false)
-no_retry = true
+ask_retry = false
 
 # Run inside tmux (default: false)
 # run_in_tmux = true
@@ -82,7 +82,7 @@ no_retry = true
 # this will be ignored if the binary is built without self update support
 #
 # available also via setting the environment variable TOPGRADE_NO_SELF_UPGRADE)
-no_self_update = true
+#no_self_update = true
 
 # Extra tracing filter directives
 # These are prepended to the `--log-filter` argument

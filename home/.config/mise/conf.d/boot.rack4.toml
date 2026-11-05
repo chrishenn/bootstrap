@@ -72,6 +72,6 @@ sudo sysctl -q --system
 sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml --quiet
 """
 # sudo smbpasswd -e chris
-# pass=$(op read op://homelab/chris/password)
+# pass=$(fnox get CHRIS_PASS)
 # echo -e "${pass}\n${pass}" | sudo smbpasswd -s chris
 # sudo systemctl restart smb
