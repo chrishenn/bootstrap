@@ -18,12 +18,12 @@ function customDC {
 
 function ghlogin {
     if (-not (gh auth status *> $null)) {
-        echo $(op read "op://homelab/github/credential") | gh auth login -h github.com -p ssh --skip-ssh-key --with-token
+        echo $env:GITHUB_TOKEN | gh auth login -h github.com -p ssh --skip-ssh-key --with-token
     }
 }
 function glablogin {
     if (-not (glab auth status *> $null)) {
-        glab auth login --hostname $GITLAB -g ssh -a $GITLAB -p https --token $(op read "op://homelab/Gitlab/pat")
+        glab auth login --hostname $GITLAB -g ssh -a $GITLAB -p https --token ${GITLAB_TOKEN}
     }
 }
 function newrepo {

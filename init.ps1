@@ -11,21 +11,21 @@ function inst_gcm (
 }
 
 function credentials {
-    # todo: see init.sh for other necessary bootstrap vars
-    if (! $env:OP_SERVICE_ACCOUNT_TOKEN) {
-        $env:OP_SERVICE_ACCOUNT_TOKEN = (op read op://homelab/svc/credential)
-        if (! $env:OP_SERVICE_ACCOUNT_TOKEN) {
-            write-host -f r "abort: OP_SERVICE_ACCOUNT_TOKEN not set and op read failed"
+    if (! $env:FNOX_AGE_KEY) {
+        $env:FNOX_AGE_KEY = (mise exec fnox -- fnox get FNOX_AGE_KEY)
+        if (! $env:FNOX_AGE_KEY) {
+            write-host -f r "abort: FNOX_AGE_KEY not set and fnox get failed"
             return 1
         }
     }
     if (! $env:GITHUB_TOKEN) {
-        $env:GITHUB_TOKEN = (op read op://homelab/github/credential)
+        $env:GITHUB_TOKEN = (mise exec fnox -- fnox get GITHUB_TOKEN)
         if (! $env:GITHUB_TOKEN) {
-            write-host -f r "abort: GITHUB_TOKEN not set and op read failed"
+            write-host -f r "abort: GITHUB_TOKEN not set and fnox get failed"
             return 1
         }
     }
+    write-host -f c "required vars set"
 }
 
 function hw_detect {
@@ -69,6 +69,7 @@ function init (
         scoop install mise
         (&mise activate pwsh) | Out-String | Invoke-Expression
     }
+    mise use -g op fnox
     credentials
 
     $envs = @()
@@ -78,21 +79,27 @@ function init (
     if ($hw_auto) {
         $envs += hw_detect
         $envs = $envs | select -unique
-        $env:MISE_ENV = $envs -join ","
     }
+    $envs = $envs | % { "`"" + $_ + "`"" }
+    $envs = $envs -join ","
 
+    # --config-dir requires this removed
+    rm -r -force ~/.config/mise -ea 0
+
+    # todo: bootstrap.secrets for sys files depend on fnox global secrets being loaded first by dotfiles; hence two bootstrap runs here
+    # todo: is fnox required for the first --only-dotfiles bootstrap call?
     $repo = "https://github.com/chrishenn/bootstrap.git"
-    $dir = "Projects/bootstrap"
+    $dir = "$HOME/Projects/bootstrap"
     $cfg = "home/.config/mise"
-    rm -r -force ~/.config/mise
-    mise bootstrap --prompt-vars --from "$repo" --from-dir "$dir" --config-dir "$cfg" --update -y --force-dotfiles --only dotfiles
-    fnox exec -- mise bootstrap --from "$repo" --from-dir "$dir" --skip-dirty --update -y
-
     if ($envs) {
-        $envs = $envs | % { "`"" + $_ + "`"" }
-        $envs = $envs -join ","
-        set-content ~/.config/mise/miserc.local.toml "env = [$envs]"
+        $env:MISE_ENV = $envs
+        mise bootstrap --prompt-vars --from "$repo" --from-dir "$dir" --config-dir "$cfg" --update -y --force-dotfiles --only dotfiles --save-env
+    } else {
+        try {ri $env:MISE_ENV} catch {}
+        mise bootstrap --prompt-vars --from "$repo" --from-dir "$dir" --config-dir "$cfg" --update -y --force-dotfiles --only dotfiles
     }
+    # fnox not reliably loading secrets from config into script context, so I use `fnox exec` here
+    mise exec fnox -- fnox exec -- mise bootstrap --from "$repo" --from-dir "$dir" --skip-dirty --update -y
 }
 
 init $hw_auto

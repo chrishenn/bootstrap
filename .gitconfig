@@ -1,0 +1,9 @@
+# This .gitconfig is included by ~/.gitconfig under an `includeIf "gitdir:..."`
+# We want to pull from https on fresh system, before ssh keys are rendered on first mise bootstrap
+# But we need to push to ssh. So this will rewrite pushes to ssh, leave pulls from https
+# You could manually set the push- and pull-remotes, but that would need to be done for each bootstrap clone
+[url "https://github.com/"]
+  insteadOf = "git@github.com:"
+[url "git@github.com:"]
+  pushInsteadOf = "https://github.com/"
+  pushInsteadOf = "git@github.com:"

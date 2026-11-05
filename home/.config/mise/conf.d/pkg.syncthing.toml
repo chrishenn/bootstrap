@@ -1,0 +1,10 @@
+# syncthingy user service
+
+[bootstrap.linux.systemd.units.syncthingy]
+type = "simple"
+description = "SyncThingy"
+remain_after_exit = true
+exec_start = "flatpak run --command=syncthing com.github.zocker_160.SyncThingy --no-browser --logfile=default"
+exec_stop = "flatpak kill com.github.zocker_160.SyncThingy"
+restart = "on-failure"
+restart_sec = "1"

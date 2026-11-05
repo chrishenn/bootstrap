@@ -1,10 +1,13 @@
 ## ubuntu server (vps0)
 
+[settings]
+download_cache_max_size = "10MB"
+
 # todo: initial bootstrap should connect as root
 # todo: bootstrap creates the 'chris' user with no password - need to set after
 #   the included snippet to do this is untested
 
-# echo "chris:$(op read 'op://homelab/vps0/chris_pass')" | $SSH_ROOT "chpasswd"
+# echo "chris:$VPS0_CHRIS_PASS" | $SSH_ROOT "chpasswd"
 # [bootstrap.remote.hosts.vps0]
 # host = "chenn.dev"
 # user = "root"

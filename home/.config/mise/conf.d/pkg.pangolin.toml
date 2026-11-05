@@ -8,12 +8,6 @@ pangolin_site_name = { prompt = "pangolin site name", required = true }
 pangolin_endpoint = { default = "https://pangolin.chenn.dev", prompt = "pangolin endpoint" }
 pangolin_domain = { default = "chenn.dev", prompt = "pangolin domain to attach machine ssh resources" }
 
-[bootstrap.secrets]
-pangolin_site_provision = "PANGOLIN_SITE_PROVISION"
-
-[bootstrap.hooks.post-packages]
-run = "mise install --system github:fosrl/cli"
-
 [bootstrap.files."/etc/systemd/system/pangolin-site.service"]
 # use --provisioning-blueprint-file to apply once; --blueprint-file is re-applied when changed
 content = """
@@ -30,7 +24,7 @@ ExecStart=/usr/local/share/mise/installs/github-fosrl-cli/latest/pangolin-cli \
     up site \
     --name '{{vars.pangolin_site_name}}' \
     --endpoint {{vars.pangolin_endpoint}} \
-    --provisioning-key '{{secret(name="pangolin_site_provision")}}' \
+    --provisioning-key '{{env.PANGOLIN_SITE_PROVISION}}' \
     --provisioning-blueprint-file /etc/pangolin/bootstrap.yaml
 Restart=always
 RestartSec=2
@@ -80,3 +74,24 @@ template = true
 state = "running"
 enabled = true
 on_change = "reload_or_restart"
+
+[bootstrap.directories."/etc/mise/"]
+[bootstrap.files."/etc/mise/config.toml"]
+content = """
+[tools]
+"github:fosrl/cli" = "latest"
+"""
+
+[tasks]
+
+[tasks.pangolin-up]
+run = '''
+sudo systemctl stop pangolin-site
+mise install --system --force github:fosrl/cli
+mise prune --system all
+mise reshim --system
+sudo systemctl start pangolin-site
+'''
+
+[tasks.pangolin]
+run = 'sudo systemctl --no-pager status pangolin-site'
