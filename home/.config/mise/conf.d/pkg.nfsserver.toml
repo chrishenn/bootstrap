@@ -1,3 +1,8 @@
+# todo
+# /etc/nfs.conf (under section [nfsd])
+# rdma=on
+# rdma-port=20049
+
 [bootstrap.files."/etc/exports"]
 content = """
 /var/mnt/f 192.168.1.0/24(rw,async,insecure,no_subtree_check,no_root_squash,mp)
