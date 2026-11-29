@@ -11,6 +11,10 @@ group = "chris"
 groups = ["docker", "incus-admin", "libvirt", "wheel"]
 uid = 1000
 
+[bootstrap.linux.firewall]
+backend = "auto"
+state = "disabled"
+
 [bootstrap.brew]
 adopt = true
 
@@ -169,26 +173,15 @@ group = "root"
 mode = "0644"
 phase = "pre-packages"
 
-# chrome repo
-[bootstrap.files."/etc/yum.repos.d/google-chrome.repo"]
-content = """
-[google-chrome]
-name = google-chrome
-baseurl = https://dl.google.com/linux/chrome/rpm/stable/x86_64
-enabled = 1
-gpgcheck = 1
-gpgkey = https://dl.google.com/linux/linux_signing_key.pub
-"""
-owner = "root"
-group = "root"
-mode = "0644"
-phase = "pre-packages"
-
 # services
 [bootstrap.services.docker]
 state = "running"
 enabled = true
 on_change = "reload_or_restart"
+
+[bootstrap.services.firewalld]
+state = "stopped"
+enabled = false
 
 [bootstrap.repos]
 # My parallel gclone.sh is much faster for initial clones, since mise here fetches serially.

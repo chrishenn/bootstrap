@@ -22,6 +22,7 @@ yq = "latest"
 jqp = "latest"
 yazi = "latest"
 fzf = "latest"
+yt-dlp = "latest"
 
 op = "latest"
 "packslip:github.com/jdx/fnox" = { version = "latest", variant = "lite", workflow = "release.yml" }

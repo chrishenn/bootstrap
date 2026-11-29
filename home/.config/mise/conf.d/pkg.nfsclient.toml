@@ -77,21 +77,21 @@ WantedBy=multi-user.target
 """
 
 [bootstrap.services."var-mnt-f.mount"]
-state = "running"
-enabled = true
-on_change = "reload_or_restart"
+state = "stopped"
+enabled = false
+#on_change = "reload_or_restart"
 
 [bootstrap.services."var-mnt-h.mount"]
-state = "running"
-enabled = true
-on_change = "reload_or_restart"
+state = "stopped"
+enabled = false
+#on_change = "reload_or_restart"
 
 [bootstrap.services."var-mnt-k.mount"]
-state = "running"
-enabled = true
-on_change = "reload_or_restart"
+state = "stopped"
+enabled = false
+#on_change = "reload_or_restart"
 
 [bootstrap.services."var-mnt-r.mount"]
-state = "running"
-enabled = true
-on_change = "reload_or_restart"
+state = "stopped"
+enabled = false
+#on_change = "reload_or_restart"
