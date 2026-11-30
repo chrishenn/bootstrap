@@ -1,8 +1,9 @@
 [settings]
 minimum_release_age = "0h"
 self_update.minimum_release_age = "0h"
+trusted_config_paths = ["C:/"]
 
-age.key_file = "C:/users/chris/.ssh/id_ed25519"
+#age.key_file = "C:/users/chris/.ssh/id_ed25519"
 
 [env]
 # todo: this may have been fixed
@@ -15,7 +16,7 @@ dust = "latest"
 bottom = "latest"
 gh = "latest"
 bat = "latest"
-eza = "latest"
+#eza = "latest"
 fd = "latest"
 rg = "latest"
 jq = "latest"

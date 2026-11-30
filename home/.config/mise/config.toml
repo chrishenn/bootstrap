@@ -4,7 +4,6 @@ tool_update.self_update_first = true
 tool_update.global_auto = "12h"
 experimental = true
 registry_floating = true
-trusted_config_paths = ["/"]
 age.key_file = "~/.ssh/id_ed25519"
 dotfiles.root = "~/Projects/bootstrap/home"
 dotfiles.default_mode = "copy"
@@ -86,14 +85,44 @@ source = "~/Projects/bootstrap/home/.config/gh"
 variants = [{ os = "linux", target = "~/.config/gh" }, { os = "windows", target = "~/AppData/Roaming/Github CLI/" }]
 
 [tasks]
+
 [tasks.apply]
 alias = "a"
 run = "mise dot apply -y"
 
 [tasks.boot]
 alias = "b"
-run = "mise bootstrap --skip-dirty"
+run = "mise bootstrap --skip-dirty --update"
 
 [tasks.pkg]
 alias = "p"
 run = "mise bootstrap packages"
+
+[tasks.fix]
+alias = "f"
+description = "run project formatters declared in hk.pkl in 'fix' mode"
+run = "hk fix --all"
+dir = "{{cwd}}"
+
+[tasks.check]
+alias = "c"
+description = "run project linters declared in hk.pkl in 'check' mode"
+run = "hk check --all"
+dir = "{{cwd}}"
+
+[tasks.sync]
+alias = "s"
+description = "git: sync local changes to remote"
+usage = 'arg "<msg>" default="sync"'
+run = 'git add -A && git commit -am "{{usage.msg}}" || true && git pull && git push'
+dir = "{{cwd}}"
+
+[tasks.ss]
+description = "sync fnox secrets to age-encrypted plaintext local file"
+run = "fnox sync --provider age --local-file -f"
+dir = "{{cwd}}"
+
+[tasks.ss_global]
+description = "sync fnox secrets to age-encrypted plaintext global file"
+run = "fnox sync --provider age -c ~/.config/fnox/config.toml -f"
+dir = "{{cwd}}"
