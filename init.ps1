@@ -100,7 +100,11 @@ function init (
     $dir = "Projects/bootstrap"
     $cfg = "home/.config/mise"
     # todo: bootstrap.secrets for sys files depend on fnox global secrets being loaded first by dotfiles; hence two bootstrap runs here
-    mise exec op fnox -- mise bootstrap --prompt-vars --save-env --from "$repo" --from-dir "$dir" --config-dir "$cfg" --update -y --force-dotfiles --only dotfiles
+    if ($env:MISE_ENV) {
+        mise exec op fnox -- mise bootstrap --prompt-vars --save-env --from "$repo" --from-dir "$dir" --config-dir "$cfg" --update -y --force-dotfiles --only dotfiles
+    } else {
+        mise exec op fnox -- mise bootstrap --prompt-vars --from "$repo" --from-dir "$dir" --config-dir "$cfg" --update -y --force-dotfiles --only dotfiles
+    }
     # todo: I don't know how to force fnox to load secrets from config, so have to use `fnox exec` here
     mise exec op fnox -- fnox exec -- mise bootstrap --from "$repo" --from-dir "$dir" --skip-dirty --update -y
 }
