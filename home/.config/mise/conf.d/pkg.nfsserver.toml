@@ -1,14 +1,18 @@
 # todo
-# /etc/nfs.conf (under section [nfsd])
+# this might be default now? not sure editing is necessary
+# edit /etc/nfs.conf (under section [nfsd])
+# sudo nfsconf --set nfsd rdma y
+# sudo nfsconf --set nfsd rdma-port 20049
 # rdma=on
 # rdma-port=20049
 
 [bootstrap.files."/etc/exports"]
 content = """
-/var/mnt/f 192.168.1.0/24(rw,async,insecure,no_subtree_check,no_root_squash,mp)
-/var/mnt/h 192.168.1.0/24(rw,async,insecure,no_subtree_check,no_root_squash,mp)
-/var/mnt/k 192.168.1.0/24(rw,async,insecure,no_subtree_check,no_root_squash,mp)
-/var/mnt/r 192.168.1.0/24(rw,async,insecure,no_subtree_check,no_root_squash,mp)
+/var/mnt   192.168.1.142/24(fsid=0)
+/var/mnt/f 192.168.1.0/24(rw,async,nohide,insecure,no_subtree_check,mp)
+/var/mnt/h 192.168.1.0/24(rw,async,nohide,insecure,no_subtree_check,mp)
+/var/mnt/k 192.168.1.0/24(rw,async,nohide,insecure,no_subtree_check,mp)
+/var/mnt/r 192.168.1.0/24(rw,async,nohide,insecure,no_subtree_check,mp)
 """
 owner = "root"
 group = "root"

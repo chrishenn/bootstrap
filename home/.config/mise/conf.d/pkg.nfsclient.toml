@@ -1,7 +1,7 @@
 # nfs rdma client mounts
 
 [vars]
-nfs_opt = "auto,nofail,soft,intr,x-systemd.automount,x-systemd.mount-timeout=1s,timeo=10,retrans=3,_netdev,x-systemd.after=network-online.target,defaults,proto=rdma,async,noatime,nodiratime"
+nfs_opt = "proto=rdma,noauto,nofail,soft,timeo=10,retrans=3,defaults,async,noatime,nodiratime"
 nfs_ip = "192.168.1.142"
 
 [bootstrap.files."/etc/systemd/system/var-mnt-f.mount"]
@@ -13,7 +13,7 @@ Description=NFS
 After=network.target
 
 [Mount]
-What={{vars.nfs_ip}}:/var/mnt/f
+What={{vars.nfs_ip}}:/f
 Where=/var/mnt/f
 Type=nfs
 Options={{vars.nfs_opt}}
@@ -31,7 +31,7 @@ Description=NFS
 After=network.target
 
 [Mount]
-What={{vars.nfs_ip}}:/var/mnt/h
+What={{vars.nfs_ip}}:/h
 Where=/var/mnt/h
 Type=nfs
 Options={{vars.nfs_opt}}
@@ -49,7 +49,7 @@ Description=NFS
 After=network.target
 
 [Mount]
-What={{vars.nfs_ip}}:/var/mnt/k
+What={{vars.nfs_ip}}:/k
 Where=/var/mnt/k
 Type=nfs
 Options={{vars.nfs_opt}}
@@ -67,7 +67,7 @@ Description=NFS
 After=network.target
 
 [Mount]
-What={{vars.nfs_ip}}:/var/mnt/r
+What={{vars.nfs_ip}}:/r
 Where=/var/mnt/r
 Type=nfs
 Options={{vars.nfs_opt}}
@@ -77,21 +77,21 @@ WantedBy=multi-user.target
 """
 
 [bootstrap.services."var-mnt-f.mount"]
-state = "stopped"
-enabled = false
-#on_change = "reload_or_restart"
+state = "running"
+enabled = true
+on_change = "reload_or_restart"
 
 [bootstrap.services."var-mnt-h.mount"]
-state = "stopped"
-enabled = false
-#on_change = "reload_or_restart"
+state = "running"
+enabled = true
+on_change = "reload_or_restart"
 
 [bootstrap.services."var-mnt-k.mount"]
-state = "stopped"
-enabled = false
-#on_change = "reload_or_restart"
+state = "running"
+enabled = true
+on_change = "reload_or_restart"
 
 [bootstrap.services."var-mnt-r.mount"]
-state = "stopped"
-enabled = false
-#on_change = "reload_or_restart"
+state = "running"
+enabled = true
+on_change = "reload_or_restart"
