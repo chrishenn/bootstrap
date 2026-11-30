@@ -59,8 +59,8 @@ function hw_detect {
 function init (
     [bool] $hw_auto = $false
 ) {
-    rm -rf ~/.config/mise
-    
+    rm -r -force ~/.config/mise
+
     # todo: it would be nice to use the mise install script here, but the pwsh installer appears to take ~60s to activate mise?
     if (! (inst_gcm mise)) {
         write-host -f c 'mise not installed; attempting scoop install'
