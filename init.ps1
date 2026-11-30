@@ -71,28 +71,36 @@ function init (
     }
     credentials
 
-    $envs = @()
-    if ($env:MISE_ENV) {
-        $envs += $env:MISE_ENV.split(',').trim()
-    }
-    if ($hw_auto) {
-        $envs += hw_detect
-        $envs = $envs | select -unique
-        $env:MISE_ENV = $envs -join ","
-    }
+#    $envs = @()
+#    if ($env:MISE_ENV) {
+#        $envs += $env:MISE_ENV.split(',').trim()
+#    }
+#    if ($hw_auto) {
+#        $envs += hw_detect
+#        $envs = $envs | select -unique
+#        $env:MISE_ENV = $envs -join ","
+#    }
+
+#    $repo = "https://github.com/chrishenn/bootstrap.git"
+#    $dir = "Projects/bootstrap"
+#    $cfg = "home/.config/mise"
+#    rm -r -force ~/.config/mise
+#    mise bootstrap --prompt-vars --from "$repo" --from-dir "$dir" --config-dir "$cfg" --update -y --force-dotfiles --only dotfiles
+#    fnox exec -- mise bootstrap --from "$repo" --from-dir "$dir" --skip-dirty --update -y
+#
+#    if ($envs) {
+#        $envs = $envs | % { "`"" + $_ + "`"" }
+#        $envs = $envs -join ","
+#        set-content ~/.config/mise/miserc.local.toml "env = [$envs]"
+#    }
 
     $repo = "https://github.com/chrishenn/bootstrap.git"
     $dir = "Projects/bootstrap"
     $cfg = "home/.config/mise"
-    rm -r -force ~/.config/mise
-    mise bootstrap --prompt-vars --from "$repo" --from-dir "$dir" --config-dir "$cfg" --update -y --force-dotfiles --only dotfiles
-    fnox exec -- mise bootstrap --from "$repo" --from-dir "$dir" --skip-dirty --update -y
-
-    if ($envs) {
-        $envs = $envs | % { "`"" + $_ + "`"" }
-        $envs = $envs -join ","
-        set-content ~/.config/mise/miserc.local.toml "env = [$envs]"
-    }
+    # todo: bootstrap.secrets for sys files depend on fnox global secrets being loaded first by dotfiles; hence two bootstrap runs here
+    mise exec op fnox -- mise bootstrap --prompt-vars --save-env --from "$repo" --from-dir "$dir" --config-dir "$cfg" --update -y --force-dotfiles --only dotfiles
+    # todo: I don't know how to force fnox to load secrets from config, so have to use `fnox exec` here
+    mise exec op fnox -- fnox exec -- mise bootstrap --from "$repo" --from-dir "$dir" --skip-dirty --update -y
 }
 
 init $hw_auto
