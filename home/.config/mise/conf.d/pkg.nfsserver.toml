@@ -33,7 +33,7 @@ ExecStart=/usr/sbin/rpc.mountd --no-tcp --no-udp
 owner = "root"
 group = "root"
 mode = "0644"
-notify = ["nfs-mountd", "nfs-server"]
+notify = ["nfs-server"]
 
 [bootstrap.services]
 nfs-server = { enabled = true, on_change = "reload_or_restart", state = "running" }
@@ -42,3 +42,8 @@ nfs-mountd = { enabled = true, on_change = "restart", state = "running" }
 rpc-statd = { enabled = false, state = "stopped", masked = true }
 rpcbind = { enabled = false, state = "stopped", masked = true }
 "rpcbind.socket" = { enabled = false, state = "stopped", masked = true }
+
+# todo; this is a workaround because mise doesn't know how to handle a systemd override file
+# https://github.com/jdx/mise/blob/0ef4f855bc93ebcc8524b86463d1290420eed31f/crates/mise-system/src/services.rs#L307
+[bootstrap.hooks.final]
+run = '''sudo systemctl restart nfs-mountd'''
