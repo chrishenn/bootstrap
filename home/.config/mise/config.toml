@@ -91,7 +91,6 @@ alias = "a"
 run = "mise dot apply -y"
 
 [tasks.boot]
-alias = "b"
 run = "mise bootstrap --skip-dirty --update"
 
 [tasks.pkg]
