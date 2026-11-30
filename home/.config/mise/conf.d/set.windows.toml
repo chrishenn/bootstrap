@@ -2,6 +2,7 @@
 minimum_release_age = "0h"
 self_update.minimum_release_age = "0h"
 trusted_config_paths = ["C:/"]
+dotfiles.windows_symlinks = true
 
 #age.key_file = "C:/users/chris/.ssh/id_ed25519"
 
