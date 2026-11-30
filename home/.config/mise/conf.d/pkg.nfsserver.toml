@@ -21,6 +21,8 @@ group = "root"
 mode = "0644"
 notify = ["nfs-server"]
 
+[bootstrap.directories."/etc/systemd/system/nfs-mountd.service.d"]
+
 [bootstrap.files."/etc/systemd/system/nfs-mountd.service.d/v4only.conf"]
 # nfsv4 only: nfs-mountd does not handle network connections like in v3, but is required for other stuff
 content = '''
