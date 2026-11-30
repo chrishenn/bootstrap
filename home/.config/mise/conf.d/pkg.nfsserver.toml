@@ -37,7 +37,7 @@ notify = ["nfs-mountd", "nfs-server"]
 
 [bootstrap.services]
 nfs-server = { enabled = true, on_change = "reload_or_restart", state = "running" }
-nfs-mountd = { enabled = true, on_change = "reload_or_restart", state = "running" }
+nfs-mountd = { enabled = true, on_change = "restart", state = "running" }
 # nfsv4 only: these svcs are required for nfsv3 but not v4
 rpc-statd = { enabled = false, state = "stopped", masked = true }
 rpcbind = { enabled = false, state = "stopped", masked = true }
