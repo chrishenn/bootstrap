@@ -1,14 +1,8 @@
-# todo
-# this might be default now? not sure editing is necessary
-# edit /etc/nfs.conf (under section [nfsd])
-# sudo nfsconf --set nfsd rdma y
-# sudo nfsconf --set nfsd rdma-port 20049
-# rdma=on
-# rdma-port=20049
+# nfsv4 server
 
 [bootstrap.files."/etc/exports"]
 content = """
-/var/mnt   192.168.1.142/24(fsid=0)
+/var/mnt   192.168.1.0/24(fsid=0)
 /var/mnt/f 192.168.1.0/24(rw,async,nohide,insecure,no_subtree_check,mp)
 /var/mnt/h 192.168.1.0/24(rw,async,nohide,insecure,no_subtree_check,mp)
 /var/mnt/k 192.168.1.0/24(rw,async,nohide,insecure,no_subtree_check,mp)
@@ -19,5 +13,30 @@ group = "root"
 mode = "0644"
 notify = ["nfs-server"]
 
+[bootstrap.files."/etc/nfs.conf"]
+# nfsv4 only: this turns off nfsv3
+source = "nfs.conf"
+owner = "root"
+group = "root"
+mode = "0644"
+notify = ["nfs-server"]
+
+[bootstrap.files."/etc/systemd/system/nfs-mountd.service.d/v4only.conf"]
+# nfsv4 only: nfs-mountd does not handle network connections like in v3, but is required for other stuff
+content = '''
+[Service]
+ExecStart=
+ExecStart=/usr/sbin/rpc.mountd --no-tcp --no-udp
+'''
+owner = "root"
+group = "root"
+mode = "0644"
+notify = ["nfs-mountd", "nfs-server"]
+
 [bootstrap.services]
 nfs-server = { enabled = true, on_change = "reload_or_restart", state = "running" }
+nfs-mountd = { enabled = true, on_change = "reload_or_restart", state = "running" }
+# nfsv4 only: these svcs are required for nfsv3 but not v4
+rpc-statd = { enabled = false, state = "stopped", masked = true }
+rpcbind = { enabled = false, state = "stopped", masked = true }
+"rpcbind.socket" = { enabled = false, state = "stopped", masked = true }
