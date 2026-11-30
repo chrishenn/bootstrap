@@ -97,7 +97,7 @@ function init (
 #    }
 
     $repo = "https://github.com/chrishenn/bootstrap.git"
-    $dir = "~/Projects/bootstrap"
+    $dir = "$HOME/Projects/bootstrap"
     $cfg = "home/.config/mise"
     # todo: bootstrap.secrets for sys files depend on fnox global secrets being loaded first by dotfiles; hence two bootstrap runs here
     if ($env:MISE_ENV) {
