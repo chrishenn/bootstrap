@@ -105,3 +105,8 @@ version = "0.2.1"
 [packages.stash]
 github = "itsmeares/staaash"
 asset_pattern = "Staaash-Desktop-*-x86_64.AppImage"
+
+#[packages.bw]
+#github = "bitwarden/clients"
+#asset_pattern = "oss-Bitwarden-*-x86_64.AppImage"
+#tag_pattern = "desktop-v*"
