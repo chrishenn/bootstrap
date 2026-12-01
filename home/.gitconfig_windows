@@ -60,4 +60,3 @@
     verbose = true
 [includeIf "gitdir:~/Projects/bootstrap/"]
     path = ~/Projects/bootstrap/.gitconfig
-    
