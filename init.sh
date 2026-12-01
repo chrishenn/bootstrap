@@ -44,7 +44,7 @@ function main {
 
 	# todo: secrets for sys files depend on fnox global secrets being loaded first by dotfiles; hence two bootstrap runs here
 	repo="https://github.com/chrishenn/bootstrap.git"
-	dir="Projects/bootstrap"
+	dir="$HOME/Projects/bootstrap"
 	cfg="home/.config/mise"
 	if [ "$MISE_ENV" = "" ]; then
 		mise exec op fnox -- mise bootstrap --from "$repo" --from-dir "$dir" --config-dir "$cfg" --skip-dirty --update -y --prompt-vars --force-dotfiles --only dotfiles
