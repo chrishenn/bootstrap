@@ -1,4 +1,6 @@
-[remote "origin"]
-	url = https://github.com/chrishenn/bootstrap.git
-	fetch = +refs/heads/*:refs/remotes/origin/*
-	pushurl = git@github.com:chrishenn/bootstrap.git
+# rewrite pushes to ssh, leave pulls on https
+[url "https://github.com/"]
+  insteadOf = "git@github.com:"
+[url "git@github.com:"]
+  pushInsteadOf = "https://github.com/"
+  pushInsteadOf = "git@github.com:"
