@@ -25,6 +25,7 @@ function credentials {
             return 1
         }
     }
+    write-host -f c "required vars set"
 }
 
 function hw_detect {
