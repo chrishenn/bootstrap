@@ -1,3 +1,4 @@
+# This .gitconfig is included by ~/.gitconfig under an `includeIf "gitdir:..."`
 # rewrite pushes to ssh, leave pulls on https
 [url "https://github.com/"]
   insteadOf = "git@github.com:"
