@@ -32,24 +32,25 @@ function vars {
 			exit 1
 		fi
 	fi
+	echo "required vars set"
 }
 
 function main {
-	rm -rf ~/.config/mise
 	if ! command -v mise >/dev/null; then
 		curl -fsSL https://mise.run | sh
 	fi
-	eval "$(~/.local/bin/mise activate bash)"
+
+#	eval "$(~/.local/bin/mise activate bash)"
 	vars
+	rm -rf ~/.config/mise
 
 	repo="https://github.com/chrishenn/bootstrap.git"
-	dir="Projects/bootstrap"
+	dir="~/Projects/bootstrap"
 	cfg="home/.config/mise"
 	# todo: bootstrap.secrets for sys files depend on fnox global secrets being loaded first by dotfiles; hence two bootstrap runs here
-	mise exec op fnox -- mise bootstrap --prompt-vars --save-env --from "$repo" --from-dir "$dir" --config-dir "$cfg" --update -y --force-dotfiles --only dotfiles
+	mise exec op fnox -- mise bootstrap --prompt-vars --from "$repo" --from-dir "$dir" --config-dir "$cfg" --update -y --force-dotfiles --only dotfiles --save-env
 	# todo: I don't know how to force fnox to load secrets from config, so have to use `fnox exec` here
 	mise exec op fnox -- fnox exec -- mise bootstrap --from "$repo" --from-dir "$dir" --skip-dirty --update -y
 }
 
-main && echo -e "\n init.sh: SUCCESS" || echo -e "\n init.sh: FAILED"
-exit $?
+main && exit $?
