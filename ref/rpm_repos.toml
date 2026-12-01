@@ -31,7 +31,7 @@ mode = "0644"
 phase = "pre-packages"
 
 # 1password repo
-[bootstrap.files."/etc/yum.repos.d//etc/yum.repos.d/1password.repo"]
+[bootstrap.files."/etc/yum.repos.d/1password.repo"]
 content = """
 [1password]
 name=1Password Stable Channel
@@ -47,6 +47,21 @@ enabled=1
 # name=1Password Edge Channel
 # baseurl=https://downloads.1password.com/linux/rpm/edge/$basearch
 # enabled=1
+"""
+owner = "root"
+group = "root"
+mode = "0644"
+phase = "pre-packages"
+
+# zen browser repo
+[bootstrap.files."/etc/yum.repos.d/zen-browser.repo"]
+content = """
+[zen-browser]
+name=Zen Browser
+baseurl=https://xins3c.github.io/zen-browser-rpm
+enabled=1
+gpgcheck=1
+gpgkey=https://xins3c.github.io/zen-browser-rpm/RPM-GPG-KEY-zen-browser
 """
 owner = "root"
 group = "root"
