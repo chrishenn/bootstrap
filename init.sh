@@ -25,13 +25,6 @@ function vars {
 			exit 1
 		fi
 	fi
-	if [ "$FNOX_AGE_KEY" = "" ]; then
-		export FNOX_AGE_KEY=$(mise exec op -- op read "op://homelab/dkey/private key?ssh-format=openssh")
-		if [ "$FNOX_AGE_KEY" = "" ]; then
-			echo "vars error: FNOX_AGE_KEY not set and op read failed"
-			exit 1
-		fi
-	fi
 	if [ "$GITHUB_TOKEN" = "" ]; then
 		export GITHUB_TOKEN=$(mise exec op -- op read op://homelab/github/credential)
 		if [ "$GITHUB_TOKEN" = "" ]; then

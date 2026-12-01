@@ -11,7 +11,6 @@ function inst_gcm (
 }
 
 function credentials {
-    # todo: see init.sh for other necessary bootstrap vars
     if (! $env:OP_SERVICE_ACCOUNT_TOKEN) {
         $env:OP_SERVICE_ACCOUNT_TOKEN = (op read op://homelab/svc/credential)
         if (! $env:OP_SERVICE_ACCOUNT_TOKEN) {
@@ -84,16 +83,16 @@ function init (
 
     # --config-dir requires this removed
     rm -r -force ~/.config/mise -ea 0
-    # MISE_ENV overrides m boot -E envs, and I'm not sure if setting it to an empty array will override the arg to -E
-    try {ri $env:MISE_ENV} catch {}
 
     # todo: bootstrap.secrets for sys files depend on fnox global secrets being loaded first by dotfiles; hence two bootstrap runs here
     $repo = "https://github.com/chrishenn/bootstrap.git"
     $dir = "$HOME/Projects/bootstrap"
     $cfg = "home/.config/mise"
     if ($envs) {
-        mise exec op fnox -- mise bootstrap --prompt-vars --from "$repo" --from-dir "$dir" --config-dir "$cfg" --update -y --force-dotfiles --only dotfiles --save-env -E $envs
+        $env:MISE_ENV = $envs
+        mise exec op fnox -- mise bootstrap --prompt-vars --from "$repo" --from-dir "$dir" --config-dir "$cfg" --update -y --force-dotfiles --only dotfiles --save-env
     } else {
+        try {ri $env:MISE_ENV} catch {}
         mise exec op fnox -- mise bootstrap --prompt-vars --from "$repo" --from-dir "$dir" --config-dir "$cfg" --update -y --force-dotfiles --only dotfiles
     }
     # fnox not reliably loading secrets from config into script context, so I use `fnox exec` here
