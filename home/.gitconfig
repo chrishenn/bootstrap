@@ -64,3 +64,10 @@
 [commit]
     verbose = true
     gpgsign = false
+[filter "lfs"]
+    process = git-lfs filter-process
+    required = true
+    clean = git-lfs clean -- %f
+    smudge = git-lfs smudge -- %f
+[includeIf "gitdir:~/Projects/bootstrap"]
+    path = ~/Projects/bootstrap/.gitconfig
