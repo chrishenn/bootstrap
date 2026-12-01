@@ -30,7 +30,6 @@ adopt = true
 # "brew-cask:ublue-os/tap/jetbrains-toolbox-linux" = "latest"
 "brew-cask:font-fira-code-nerd-font" = "latest"
 "brew-cask:font-jetbrains-mono-nerd-font" = "latest"
-
 "brew:feroxbuster" = "latest"
 "brew:media-info" = "latest"
 "brew:parallel" = "latest"
@@ -82,18 +81,19 @@ adopt = true
 "flatpak:com.google.Chrome" = "latest"
 "flatpak:app.zen_browser.zen" = "latest"
 "flatpak:org.mozilla.firefox" = "latest"
+"flatpak:com.protonvpn.www" = "latest"
 
-# declarative removal not supported for flatpak (yet)
-# "flatpak:org.gnome.DejaDup" = { state = "absent" }
-# "flatpak:org.mozilla.Thunderbird" = { state = "absent" }
-# "flatpak:org.kde.skanpage" = { state = "absent" }
-# "flatpak:org.kde.okular" = { state = "absent" }
-# "flatpak:org.kde.kontact" = { state = "absent" }
-# "flatpak:org.kde.kclock"= { state = "absent" }
-# "flatpak:org.fkoehler.KTailctl"= { state = "absent" }
+# declarative removal not supported for flatpak
+"flatpak:org.gnome.DejaDup" = { state = "absent" }
+"flatpak:org.mozilla.Thunderbird" = { state = "absent" }
+"flatpak:org.kde.skanpage" = { state = "absent" }
+"flatpak:org.kde.okular" = { state = "absent" }
+"flatpak:org.kde.kontact" = { state = "absent" }
+"flatpak:org.kde.kclock" = { state = "absent" }
+"flatpak:org.fkoehler.KTailctl" = { state = "absent" }
 
 "rpm-ostree:kvantum" = "latest"
-"rpm-ostree:proton-vpn-gnome-desktop" = "latest"
+#"rpm-ostree:proton-vpn-gnome-desktop" = "latest"
 "rpm-ostree:musl-devel" = "latest"
 "rpm-ostree:musl-gcc" = "latest"
 "rpm-ostree:musl-libc-static" = "latest"
@@ -155,6 +155,7 @@ content = """
 owner = "root"
 group = "root"
 mode = "0644"
+notify = ["docker"]
 
 # protonvpn repo
 [bootstrap.files."/etc/yum.repos.d/protonvpn-stable.repo"]
