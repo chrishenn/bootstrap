@@ -122,7 +122,7 @@ description = "fix and sync changes to remote"
 #usage = 'arg "<msg>" default="sync"'
 #run = 'git add -A && git commit -am "{{usage.msg}}" || true && git pull && git push'
 #dir = "{{cwd}}"
-depends = ["fix", "sync"]
+run = [{ task = "fix" }, { task = "sync" }]
 
 [tasks.ss]
 description = "sync fnox secrets to age-encrypted plaintext local file"
