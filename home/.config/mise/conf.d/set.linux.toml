@@ -9,6 +9,7 @@ builtin = "tool-update"
 
 [tools]
 "aqua:Canop/dysk" = { lazy = true, lazy_bins = ["dysk"], version = "latest" }
+"aqua:doy/rbw" = { lazy = true, lazy_bins = ["rbw"], version = "latest" }
 7z = { lazy = true, version = "latest" }
 bat = { lazy = true, version = "latest" }
 bottom = { lazy = true, version = "latest" }
