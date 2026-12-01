@@ -15,6 +15,8 @@ Can be used for {linux,windows} x {desktop,server}, and/or in conjunction with m
 
 ## usage
 
+linux
+
 ```bash
 # required for bootstrapping secrets
 export OP_SERVICE_ACCOUNT_TOKEN=<key>
@@ -31,12 +33,13 @@ export MISE_ENV=vps0_set
 bash <(curl https://raw.githubusercontent.com/chrishenn/bootstrap/main/init.sh)
 ```
 
+windows
+
 ```pwsh
 # required for bootstrapping secrets
 $env:OP_SERVICE_ACCOUNT_TOKEN = "<key>"
 
-# profiles 'windows,nvgpu,amdcpu' active
-$env:MISE_ENV = 'nvgpu,amdcpu'
+# automatic profile 'windows' active
 irm https://raw.githubusercontent.com/chrishenn/bootstrap/main/init.ps1 | iex
 
 # Run with flag `hw_auto` to auto-detect supported hardware types and activate matching mise profiles
@@ -52,9 +55,6 @@ iex "& {$(irm https://raw.githubusercontent.com/chrishenn/bootstrap/main/init.ps
 - add bootstrap for windows server
 - bootstrap windows with 'mise bootstrap remote'
 - bootstrap vps0 with root user account, setting up 'chris' user and ssh login
-- write a vfox package(?) or a homebrew cask for firefox
-- write a vfox package(?) or a homebrew cask for chrome
-- write a vfox package(?) or a homebrew cask for zen-browser
 
 ## notes
 
@@ -76,7 +76,7 @@ cat tmp.bash
 ```
 
 mise clones the bootstrap repo with https, setting an https git remote, which cannot accept pushes. To set an ssh url
-for pushes:
+for pushes: (update: I also did this with an includeif in ~/.gitconfig)
 
 ```bash
 git remote set-url --push origin git@github.com:chrishenn/bootstrap.git
