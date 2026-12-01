@@ -119,9 +119,6 @@ dir = "{{cwd}}"
 [tasks.fix_sync]
 alias = "fs"
 description = "fix and sync changes to remote"
-#usage = 'arg "<msg>" default="sync"'
-#run = 'git add -A && git commit -am "{{usage.msg}}" || true && git pull && git push'
-#dir = "{{cwd}}"
 run = [{ task = "fix" }, { task = "sync" }]
 
 [tasks.ss]
