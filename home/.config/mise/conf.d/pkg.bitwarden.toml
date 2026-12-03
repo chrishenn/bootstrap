@@ -3,13 +3,9 @@
 [bootstrap.packages]
 "flatpak:com.bitwarden.desktop" = "latest"
 
-[bootstrap.files."/etc/polkit-1/rules.d/com.bitwarden.Bitwarden.policy"]
+[bootstrap.files."/etc/polkit-1/actions/com.bitwarden.Bitwarden.policy"]
 content = '''
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE policyconfig PUBLIC
- "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
- "http://www.freedesktop.org/standards/PolicyKit/1.0/policyconfig.dtd">
-
 <policyconfig>
     <action id="com.bitwarden.Bitwarden.unlock">
       <description>Unlock Bitwarden</description>
@@ -25,4 +21,4 @@ content = '''
 
 # chcon: change the selinux security context of a file - no need, I disabled selinux
 # [bootstrap.hooks.final]
-# run = 'sudo chcon system_u:object_r:usr_t:s0  /etc/polkit-1/rules.d/com.bitwarden.Bitwarden.policy'
+# run = 'sudo chcon system_u:object_r:usr_t:s0 /etc/polkit-1/rules.d/com.bitwarden.Bitwarden.policy'
