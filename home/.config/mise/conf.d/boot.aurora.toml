@@ -69,7 +69,6 @@ adopt = true
 # misc
 "flatpak:com.prusa3d.PrusaSlicer" = "latest"
 "flatpak:io.missioncenter.MissionCenter" = "latest"
-"flatpak:io.github.flattool.Warehouse" = "latest"
 "flatpak:com.vysp3r.ProtonPlus" = "latest"
 "flatpak:org.deskflow.deskflow" = "latest"
 "flatpak:com.valvesoftware.Steam" = "latest"

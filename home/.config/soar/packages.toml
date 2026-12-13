@@ -22,7 +22,7 @@ version = "8.38.0"
 [packages.fluxer]
 url = "https://api.canary.fluxer.app/dl/desktop/canary/linux/x64/latest/appimage"
 version_command = "curl -qfsSLI https://api.canary.fluxer.app/dl/desktop/canary/linux/x64/latest/appimage | rg 'Fluxer.*Canary-(.*)-linux-x86_64.AppImage' -or '$1'"
-version = "2026.1209.174130"
+version = "2026.1213.22758"
 
 [packages.kicad]
 url = "https://mirrors.mit.edu/kicad/appimage/stable/kicad-{version}-x86_64.AppImage.tar"
@@ -70,7 +70,7 @@ version = "2.13.0"
 [packages.termix]
 github = "termix-ssh/termix"
 asset_pattern = "termix_linux_x64_appimage.AppImage"
-version = "26.12.0"
+version = "26.12.1"
 
 [packages.navibeat]
 github = "nenadjokic/navibeat-linux"
@@ -90,7 +90,7 @@ version = "0.8.0"
 [packages.yapfast]
 github = "yapfast/yapfast"
 asset_pattern = "Yapfast-*-x86_64.AppImage"
-version = "0.5.0"
+version = "0.5.1"
 
 [packages.tuma]
 github = "MorrisKM/Tuma"
