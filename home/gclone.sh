@@ -10,7 +10,7 @@ sdir=$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]:-$0}")")
 
 function get_deps {
 	local -n arr=$1
-	arr=("git" "gh" "jq" "tr" "awk" "ssh" "op" "parallel")
+	arr=("git" "gh" "jq" "tr" "awk" "ssh" "fnox" "parallel")
 }
 
 function check_or {

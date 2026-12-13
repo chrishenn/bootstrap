@@ -35,6 +35,7 @@ function installs {
 }
 
 function mise_init {
+	#	export FNOX_AGE_KEY=
 	export MISE_ENV=aurora_set
 	bash <(curl https://raw.githubusercontent.com/chrishenn/bootstrap/main/init.sh)
 	mise i
@@ -42,7 +43,7 @@ function mise_init {
 }
 
 function gclone {
-	# depends on ("git" "gh" "jq" "tr" "awk" "ssh" "mise" "parallel")
+	# depends on ("git" "gh" "jq" "tr" "awk" "ssh" "fnox" "parallel")
 	# mise bootstrap could do this, but for initial (unsafe) clones this is much faster
 	sudo chmod +x ~/gclone.sh
 	~/gclone.sh
