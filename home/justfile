@@ -1,13 +1,5 @@
 vps0ip := '${VPS0_IP}'
 
-# update dotfiles
-dot:
-    mise bootstrap dotfiles apply -C ~/Projects/bootstrap -y
-
-# mise bootstrap
-boot:
-    mise bootstrap -C ~/Projects/bootstrap --skip-dirty -y
-
 # ssh targets
 _pty(flag) := if flag == "true" {"-t"} else {""}
 _cmd(dir) := f"cd {{ dir }} && exec bash -l"

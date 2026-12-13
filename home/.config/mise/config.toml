@@ -91,10 +91,10 @@ variants = [{ os = "linux", target = "~/.config/gh" }, { os = "windows", target 
 
 [tasks.apply]
 alias = "a"
-run = "mise dot apply"
+run = "mise dot apply -C ~/Projects/bootstrap"
 
 [tasks.boot]
-run = "mise bootstrap --skip-dirty --update"
+run = "mise bootstrap -C ~/Projects/bootstrap --skip-dirty --update"
 
 [tasks.pkg]
 alias = "p"

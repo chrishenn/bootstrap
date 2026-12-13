@@ -84,3 +84,17 @@ content = """
 [tools]
 "github:fosrl/cli" = "latest"
 """
+
+[tasks]
+
+[tasks.pangolin-up]
+run = '''
+sudo systemctl stop pangolin-site
+mise install --system --force github:fosrl/cli
+mise prune --system all
+mise reshim --system
+sudo systemctl start pangolin-site
+'''
+
+[tasks.pangolin]
+run = 'sudo systemctl --no-pager status pangolin-site'
