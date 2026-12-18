@@ -19,7 +19,7 @@ function vars {
 			echo "vars error: FNOX_AGE_KEY not set and fnox get failed"
 			exit 1
 		fi
-	fi
+	fighost
 	if [ "$GITHUB_TOKEN" = "" ]; then
 		export GITHUB_TOKEN=$(mise exec fnox -- fnox get GITHUB_TOKEN)
 		if [ "$GITHUB_TOKEN" = "" ]; then
