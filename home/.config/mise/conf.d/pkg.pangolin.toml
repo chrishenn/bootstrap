@@ -8,8 +8,9 @@ pangolin_site_name = { prompt = "pangolin site name", required = true }
 pangolin_endpoint = { default = "https://pangolin.chenn.dev", prompt = "pangolin endpoint" }
 pangolin_domain = { default = "chenn.dev", prompt = "pangolin domain to attach machine ssh resources" }
 
-[bootstrap.secrets]
-pangolin_site_provision = "PANGOLIN_SITE_PROVISION"
+[bootstrap.secrets.pangolin_site_provision]
+env = "PANGOLIN_SITE_PROVISION"
+fnox = "PANGOLIN_SITE_PROVISION"
 
 [bootstrap.files."/etc/systemd/system/pangolin-site.service"]
 # use --provisioning-blueprint-file to apply once; --blueprint-file is re-applied when changed

@@ -36,21 +36,30 @@ function main {
 	fi
 
 	# todo: if I remove this, one of the bootstrap calls errs with "need fnox on path" - not sure what that's about
-	eval "$(~/.local/bin/mise activate bash)"
+	# status: possibly fixed by https://github.com/jdx/mise/pull/16891
+#	eval "$(~/.local/bin/mise activate bash)"
+
 	vars
-	# --config-dir requires this removed
+	# --config-dir requires this dir not exist
 	rm -rf ~/.config/mise
 
-	# todo: secrets for sys files depend on fnox global secrets being loaded first by dotfiles; hence two bootstrap runs here
+	# todo: secrets for sys files depend on fnox global secrets being loaded first by fnox config dotfile; hence two bootstrap runs here
+	# status: moved fnox secret needed for pkg.pangolin.toml into local bootstrap fnox.toml file
+
 	repo="https://github.com/chrishenn/bootstrap.git"
 	dir="$HOME/Projects/bootstrap"
 	cfg="home/.config/mise"
-	if [ "$MISE_ENV" = "" ]; then
-		mise bootstrap --from "$repo" --from-dir "$dir" --config-dir "$cfg" --skip-dirty --update -y --prompt-vars --force-dotfiles --only dotfiles
-	else
-		mise bootstrap --from "$repo" --from-dir "$dir" --config-dir "$cfg" --skip-dirty --update -y --prompt-vars --force-dotfiles --only dotfiles --save-env
-	fi
-	mise exec fnox -- fnox exec -- mise bootstrap --from "$repo" --from-dir "$dir" --skip-dirty --update -y
+
+#	if [ "$MISE_ENV" = "" ]; then
+#		mise bootstrap --from "$repo" --from-dir "$dir" --config-dir "$cfg" --skip-dirty --update -y --prompt-vars --force-dotfiles --only dotfiles
+#	else
+#		mise bootstrap --from "$repo" --from-dir "$dir" --config-dir "$cfg" --skip-dirty --update -y --prompt-vars --force-dotfiles --only dotfiles --save-env
+#	fi
+#	mise bootstrap --from "$repo" --from-dir "$dir" --skip-dirty --update -y
+
+	args="--skip-dirty --update -y --prompt-vars --force-dotfiles"
+	[[ "$MISE_ENV" != "" ]] && args+=" --save-env"
+	mise bootstrap --from "$repo" --from-dir "$dir" --config-dir "$cfg" $args
 }
 
 main

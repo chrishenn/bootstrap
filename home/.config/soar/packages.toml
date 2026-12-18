@@ -16,7 +16,7 @@ btop = "*"
 [packages.signal]
 url = "https://updates.signal.org/desktop/signal-desktop.AppImage"
 version_command = "curl -qfsSL https://api.github.com/repos/signalapp/signal-desktop/releases/latest | jq -r '.tag_name'"
-version = "8.38.0"
+version = "8.39.0"
 
 # version_command = "curl -qfsSLI https://api.fluxer.app/dl/desktop/stable/linux/x64/latest/appimage | rg 'fluxer-stable-(.*)-x86_64.AppImage' -or '$1'"
 [packages.fluxer]
@@ -65,7 +65,7 @@ version = "2026.9.1"
 [packages.jellybox]
 github = "avdept/jellyboxplayer"
 asset_pattern = "JellyBox-x86_64.AppImage"
-version = "2.13.0"
+version = "2.14.0"
 
 [packages.termix]
 github = "termix-ssh/termix"
@@ -75,12 +75,12 @@ version = "26.12.1"
 [packages.navibeat]
 github = "nenadjokic/navibeat-linux"
 asset_pattern = "NaviBeat-linux-x86_64.AppImage"
-version = "1.0.102"
+version = "1.0.107"
 
 [packages.psysonic]
 github = "Psysonic/psysonic"
 asset_pattern = "Psysonic_*_amd64.AppImage"
-version = "app-v1.56.0"
+version = "app-v1.57.0"
 
 [packages.inlark]
 github = "inlark/inlark"
@@ -95,7 +95,7 @@ version = "0.5.1"
 [packages.tuma]
 github = "MorrisKM/Tuma"
 asset_pattern = "Tuma_*_amd64.AppImage"
-version = "1.6.0"
+version = "1.8.0"
 
 [packages.backtickle]
 github = "masud90/backtickle"
