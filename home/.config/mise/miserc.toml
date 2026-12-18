@@ -5,3 +5,4 @@ auto_env = true
 aurora_set = ["aurora", "bitwarden", "nfsclient", "pangolin", "pwr", "sshd_fedora", "stime", "syncthing", "unsleep"]
 rack4_set = ["nfsserver", "pangolin", "pwr", "rack4", "smbserver", "sshd_fedora", "stime", "unsleep"]
 vps0_set = ["pangolin", "sshd_ubuntu", "unsleep", "vps0"]
+rakuos_set = ["bitwarden", "nfsclient", "pangolin", "pwr", "sshd_fedora", "stime", "syncthing", "unsleep"]

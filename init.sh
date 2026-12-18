@@ -35,13 +35,12 @@ function main {
 		curl -fsSL https://mise.run | sh
 	fi
 
-	# todo: if I remove this, one of the bootstrap calls errs with "need fnox on path" - not sure what that's about
-	# status: possibly fixed by https://github.com/jdx/mise/pull/16891
-#	eval "$(~/.local/bin/mise activate bash)"
-
 	vars
 	# --config-dir requires this dir not exist
 	rm -rf ~/.config/mise
+	# required by dotfiles/.ssh key files - mode="fnox" needs fnox on PATH
+	# we cannot do "mise use -g fnox" because that would create a mise config file under ~/.config/mise
+	eval "$(~/.local/bin/mise activate bash)"
 
 	# todo: secrets for sys files depend on fnox global secrets being loaded first by fnox config dotfile; hence two bootstrap runs here
 	# status: moved fnox secret needed for pkg.pangolin.toml into local bootstrap fnox.toml file
@@ -59,7 +58,7 @@ function main {
 
 	args="--skip-dirty --update -y --prompt-vars --force-dotfiles"
 	[[ "$MISE_ENV" != "" ]] && args+=" --save-env"
-	mise bootstrap --from "$repo" --from-dir "$dir" --config-dir "$cfg" $args
+	mise exec fnox -- mise bootstrap --from "$repo" --from-dir "$dir" --config-dir "$cfg" $args
 }
 
 main
