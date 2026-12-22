@@ -1,9 +1,8 @@
-# Soar's settings and the packages it keeps installed, written in stav.
-# `soar apply` installs the packages. Soar records what it installs in
-# soar.lock.stav.
+import "soar/host" as host
 
 settings {
-  parallel = 8
+  parallel = 16
+  completions = [bash]
 }
 
 profile default {

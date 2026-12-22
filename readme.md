@@ -93,6 +93,12 @@ git remote set-url --push origin git@github.com:chrishenn/bootstrap.git
     - Otherwise, I love the niri WM with no bar. Very clean!
   - cosmic
     - All I want is alt+number for a given half-screen pane. Failing that, a clickable icon on the panel.
+    - Window+arrow for snap is configurable using system keyboard shortcuts
+      - Shortcuts appear to very break pretty fast - very beta
+    - window resize handles don't quite work yet
+    - no obvious way to turn off animations
+    - text generally laggy
+    - some ideas are there, and the tiling mode is probably worth trying, but otherwise lacks polish/performance
 
 ## ref
 
