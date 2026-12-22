@@ -97,8 +97,11 @@ git remote set-url --push origin git@github.com:chrishenn/bootstrap.git
       - Shortcuts appear to very break pretty fast - very beta
     - window resize handles don't quite work yet
     - no obvious way to turn off animations
-    - text generally laggy
+    - gui launches, workspace overview from sys panel quite slow/janky
+    - text generally laggy, with occasional huge lag spikes - could be a pycharm problem, of course
     - some ideas are there, and the tiling mode is probably worth trying, but otherwise lacks polish/performance
+    - I wonder is dolphin will work well
+    - not sure how to set default shell for cosmic term
 
 ## ref
 

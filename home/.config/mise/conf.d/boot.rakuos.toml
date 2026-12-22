@@ -1,2 +1,43 @@
 [bootstrap.user]
 login_shell = "/usr/bin/bash"
+
+[bootstrap.groups.docker]
+[bootstrap.groups.incus-admin]
+
+[bootstrap.groups.chris]
+system = true
+gid = 1000
+
+[bootstrap.users.chris]
+system = true
+group = "chris"
+groups = ["docker", "incus-admin", "libvirt", "wheel"]
+uid = 1000
+
+[bootstrap.linux.firewall]
+backend = "auto"
+state = "disabled"
+
+[bootstrap.brew]
+adopt = true
+
+[bootstrap.brew.taps]
+"ublue-os/tap" = "https://github.com/ublue-os/homebrew-tap.git"
+
+[bootstrap.packages]
+# sys
+"brew:parallel" = "latest"
+"brew:trash-cli" = "latest"
+
+# file/note
+"flatpak:md.obsidian.Obsidian" = "latest"
+"flatpak:io.github.cboxdoerfer.FSearch" = "latest"
+
+# io
+# rum invoked via dnf not supported on atomics by mise atm
+#"dnf:input-remapper" = "latest"
+"brew-cask:font-fira-code-nerd-font" = "latest"
+"brew-cask:font-jetbrains-mono-nerd-font" = "latest"
+
+[bootstrap.services]
+"input-remapper" = { enabled = true, state = "running" }

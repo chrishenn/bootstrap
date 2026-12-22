@@ -141,3 +141,5 @@ type -P zoxide >&/dev/null && eval "$(zoxide init bash)"
 type -P starship >&/dev/null && eval "$(starship init bash)"
 type -P fnox >&/dev/null && eval "$(fnox activate bash)"
 type -P op >&/dev/null && source <(op completion bash)
+
+export PATH="/var/home/chris/.pixi/bin:$PATH"
