@@ -1,0 +1,115 @@
+# Soar's settings and the packages it keeps installed, written in stav.
+# `soar apply` installs the packages. Soar records what it installs in
+# soar.lock.stav.
+
+settings {
+  parallel = 8
+}
+
+profile default {
+  root = "$HOME/.local/share/soar"
+}
+
+defaults {
+  binary_only = false
+  profile     = "default"
+}
+
+packages = [btop, discord, ghostty, localsend]
+
+package arduino {
+  asset_pattern = "arduino-ide_*_Linux_64bit.AppImage"
+  github        = "arduino/arduino-ide"
+  pinned        = true
+}
+
+package backtickle {
+  asset_pattern = "Backtickle_*_amd64.AppImage"
+  github        = "masud90/backtickle"
+}
+
+package caligula {
+  asset_pattern = "caligula-x86_64-linux"
+  github        = "ifd3f/caligula"
+}
+
+package fluxer {
+  url             = "https://api.canary.fluxer.app/dl/desktop/canary/linux/x64/latest/appimage"
+  version_command = "curl -qfsSLI https://api.canary.fluxer.app/dl/desktop/canary/linux/x64/latest/appimage | rg 'Fluxer.*Canary-(.*)-linux-x86_64.AppImage' -or '$1'"
+}
+
+package handy {
+  asset_pattern = "Handy_*_amd64.AppImage"
+  github        = "cjpais/handy"
+}
+
+package inlark {
+  asset_pattern = "inlark-*-x86_64.AppImage"
+  github        = "inlark/inlark"
+}
+
+package jellybox {
+  asset_pattern = "JellyBox-x86_64.AppImage"
+  github        = "avdept/jellyboxplayer"
+}
+
+package kicad {
+  hooks {
+    post_download = "7z x kicad"
+  }
+  pinned          = true
+  url             = "https://mirrors.mit.edu/kicad/appimage/stable/kicad-{version}-x86_64.AppImage.tar"
+  version_command = "curl -qfsSL https://api.github.com/repos/KiCad/kicad-source-mirror/releases/latest | rg -m 1 'kicad-(.*)-x86_64' -or '$1'"
+}
+
+package navibeat {
+  asset_pattern = "NaviBeat-linux-x86_64.AppImage"
+  github        = "nenadjokic/navibeat-linux"
+}
+
+package prusaslicer {
+  asset_pattern = "PrusaSlicer-*-anylinux-x86_64.AppImage"
+  github        = "sarrchri/PrusaSlicer.AppImage"
+
+}
+
+package psysonic {
+  asset_pattern = "Psysonic_*_amd64.AppImage"
+  github        = "Psysonic/psysonic"
+
+}
+
+package signal {
+  url             = "https://updates.signal.org/desktop/signal-desktop.AppImage"
+  version_command = "curl -qfsSL https://api.github.com/repos/signalapp/signal-desktop/releases/latest | jq -r '.tag_name'"
+}
+
+package stash {
+  asset_pattern = "Staaash-Desktop-*-x86_64.AppImage"
+  github        = "itsmeares/staaash"
+}
+
+package termix {
+  asset_pattern = "termix_linux_x64_appimage.AppImage"
+  github        = "termix-ssh/termix"
+}
+
+package tuma {
+  asset_pattern = "Tuma_*_amd64.AppImage"
+  github        = "MorrisKM/Tuma"
+}
+
+package vscodium {
+  asset_pattern = "VSCodium-*-x86_64.AppImage"
+  github        = "vscodium/vscodium"
+}
+
+package yaak {
+  asset_pattern = "yaak_*_amd64.AppImage"
+  github        = "mountain-loop/yaak"
+}
+
+package yapfast {
+  asset_pattern = "Yapfast-*-x86_64.AppImage"
+  github        = "yapfast/yapfast"
+}

@@ -12,8 +12,8 @@ function installs {
 	curl https://mise.run | sh
 	curl -LsSf https://astral.sh/uv/install.sh | sh
 	curl -fsSL https://pixi.sh/install.sh | sh
-	bash <(curl -fsSL https://moonrepo.dev/install/proto.sh)
-	curl -fsSL "https://raw.githubusercontent.com/pkgforge/soar/main/install.sh" | sh
+	bash <(curl -fsSL https://titon.dev/install/proto.sh)
+	curl -fsSL https://raw.githubusercontent.com/pkgforge/soar/main/install.sh | sh
 
 	# mise bootstrap packages: flatpak does not support declarative removal
 	flatpak uninstall -y \
