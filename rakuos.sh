@@ -20,7 +20,12 @@ function installs {
 	brew install --cask \
 		jetbrains-toolbox-linux
 
-	sudo rum install -y input-remapper
+	sudo rum install -y \
+		input-remapper \
+		kvantum \
+		musl-devel \
+		musl-gcc \
+		musl-libc-static
 }
 
 function mise_init {
