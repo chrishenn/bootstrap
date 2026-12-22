@@ -84,10 +84,12 @@ git remote set-url --push origin git@github.com:chrishenn/bootstrap.git
 ```
 
 - rakuos 
-  - with niri desktop can't handle changing focus in pycharm properly, esp in the search box, which atm is a bit of a 
-    deal-breaker.
+  - pycharm
+    - niri desktop/pycharm can't handle changing focus in pycharm properly, esp in the search box, which atm is a bit of a 
+      deal-breaker.
+    - pycharm can't figure out how to sync my settings and extensions, somehow, again ... hoo boy I do NOT like IDEs very much rn ...  
   - Bitwarden with its strange browser pop-out is of course, jank
-  - Otherwise, I love the niri WM
+  - Otherwise, I love the niri WM with no bar. Very clean!
 
 ## ref
 
