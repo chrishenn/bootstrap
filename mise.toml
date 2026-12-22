@@ -3,7 +3,7 @@
 hk = { lazy = true, version = "latest" }
 node = "latest"
 oxfmt = { lazy = true, version = "latest" }
-pkl = { lazy = true, version = "latest" }
+pkl = { version = "latest", lazy = true }
 rumdl = { lazy = true, version = "latest" }
 shellcheck = "latest"
 shellharden = { lazy = true, version = "latest" }

@@ -55,16 +55,16 @@ function main {
 
 	args="--skip-dirty --update -y --prompt-vars --force-dotfiles --only dotfiles"
 	[[ "$MISE_ENV" != "" ]] && args+=" --save-env"
-	mise bootstrap --from "$repo" --from-dir "$dir" --config-dir "$cfg" $args
+	mise bootstrap --from "$repo" --from-dir "$dir" --config-dir "$cfg" "$args"
 	eval "$(fnox activate bash)"
 	mise bootstrap --from "$repo" --from-dir "$dir" --skip-dirty --update -y
 
-#	if [ "$MISE_ENV" = "" ]; then
-#		mise bootstrap --from "$repo" --from-dir "$dir" --config-dir "$cfg" --skip-dirty --update -y --prompt-vars --force-dotfiles --only dotfiles
-#	else
-#		mise bootstrap --from "$repo" --from-dir "$dir" --config-dir "$cfg" --skip-dirty --update -y --prompt-vars --force-dotfiles --only dotfiles --save-env
-#	fi
-#	mise bootstrap --from "$repo" --from-dir "$dir" --skip-dirty --update -y
+	#	if [ "$MISE_ENV" = "" ]; then
+	#		mise bootstrap --from "$repo" --from-dir "$dir" --config-dir "$cfg" --skip-dirty --update -y --prompt-vars --force-dotfiles --only dotfiles
+	#	else
+	#		mise bootstrap --from "$repo" --from-dir "$dir" --config-dir "$cfg" --skip-dirty --update -y --prompt-vars --force-dotfiles --only dotfiles --save-env
+	#	fi
+	#	mise bootstrap --from "$repo" --from-dir "$dir" --skip-dirty --update -y
 }
 
 main

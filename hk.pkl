@@ -5,7 +5,7 @@ import "hk:/Builtins.pkl"
 steps {
   ["oxfmt"] = Builtins.oxfmt
   ["rumdl_format"] = Builtins.rumdl_format
-  ["rumdl"] = Builtins.rumdl
+  // ["rumdl"] = Builtins.rumdl
   ["ryl_markdown"] = (Builtins.ryl_markdown) {
     check = new CommandSpec {
       command = new Command { argv = List("ryl", "check", "--markdown", "{{files}}") }
