@@ -90,56 +90,48 @@ if ! shopt -oq posix; then
 	fi
 fi
 
+#### user helpers
+_exist_cmd() { command -v "$1" >/dev/null 2>&1; }
+_exist_file() { test -f "$1" >/dev/null 2>&1; }
+_exist_dir() { test -d "$1" >/dev/null 2>&1; }
+_path_append() { [[ ":$PATH:" != *":$1:"* ]] && export PATH="$PATH:$1"; }
+_path_prepend() { [[ ":$PATH:" != *":$1:"* ]] && export PATH="$1:$PATH"; }
+_path_remove() { export PATH=$(echo ":$PATH:" | tr ':' '\n' | grep -v "^$1$" | paste -sd ':' - | sed 's/^://;s/:$//'); }
+_path_print() { echo "$PATH" | tr ':' '\n'; }
+
 #### user settings
-export GTK_MENU_BAR_ACCEL=""
-unset SSH_ASKPASS
-unset SSH_ASKPASS_REQUIRE
+# export SHELL=/usr/bin/bash
+# export GTK_MENU_BAR_ACCEL=""
+# export SYSTEMD_PAGER=cat
+# unset SSH_ASKPASS
+# unset SSH_ASKPASS_REQUIRE
 
-if test -f "/home/linuxbrew/.linuxbrew/bin/brew"; then
-	eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+_exist_dir "$HOME/.local/bin" && _path_append "$HOME/.local/bin"
+_exist_dir "$HOME/.pixi/bin" && _path_append "$HOME/.pixi/bin"
+_exist_dir "$HOME/.local/share/JetBrains/Toolbox/scripts" && _path_append "$HOME/.local/share/JetBrains/Toolbox/scripts"
+_exist_dir "$HOME/.local/share/soar/bin" && _path_append "$HOME/.local/share/soar/bin"
+
+if _exist_dir "$HOME/.proto"; then
+	export PROTO_HOME="$HOME/.proto"
+	_path_append "$PROTO_HOME/shims"
+	_path_append "$PROTO_HOME/bin"
 fi
 
-if test -d "$HOME/.local/bin"; then
-	export PATH="$PATH:$HOME/.local/bin"
-fi
+_exist_file "/home/linuxbrew/.linuxbrew/bin/brew" && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+_exist_file "$HOME/.xmake/profile" && source "$HOME/.xmake/profile"
+_exist_file "$HOME/.cargo/env" && source "$HOME/.cargo/env"
 
-if test -f "$HOME/.xmake/profile"; then
-	source "$HOME/.xmake/profile"
-fi
-
-if test -f "$HOME/.local/share/pnpm"; then
+if _exist_file "$HOME/.local/share/pnpm"; then
 	export PNPM_HOME="$HOME/.local/share/pnpm"
-	export PATH="$PATH:$PNPM_HOME"
+	_path_append "$PNPM_HOME"
 fi
-
-if test -f "$HOME/.cargo/env"; then
-	source "$HOME/.cargo/env"
-fi
-
-if test -d "$HOME/.pixi/bin"; then
-	export PATH="$PATH:$HOME/.pixi/bin"
-fi
-
-if test -d "$HOME/.local/share/JetBrains/Toolbox/scripts"; then
-	export PATH="$PATH:$HOME/.local/share/JetBrains/Toolbox/scripts"
-fi
-
-if test -d "$HOME/.local/share/soar/bin"; then
-	export PATH="$PATH:$HOME/.local/share/soar/bin"
-fi
-
-if test -d "$HOME/.proto"; then
-	export PROTO_HOME="$HOME/.proto";
-	export PATH="$PROTO_HOME/shims:$PROTO_HOME/bin:$PATH";
-fi
-
-type -P pixi >&/dev/null && eval "$(pixi completion --shell bash)"
 
 # ordering matters here: mise followed by bins that are installed by mise
-type -P mise >&/dev/null && eval "$(mise activate bash)"
-type -P zoxide >&/dev/null && eval "$(zoxide init bash)"
-type -P starship >&/dev/null && eval "$(starship init bash)"
-type -P fnox >&/dev/null && eval "$(fnox activate bash)"
-type -P op >&/dev/null && source <(op completion bash)
+_exist_cmd mise && eval "$(mise activate bash)"
+_exist_cmd zoxide && eval "$(zoxide init bash)"
+_exist_cmd starship && eval "$(starship init bash)"
+_exist_cmd fnox && eval "$(fnox activate bash)"
+_exist_cmd op && source <(op completion bash)
 
-export PATH="/var/home/chris/.pixi/bin:$PATH"
+# not installed by mise
+_exist_cmd pixi && eval "$(pixi completion --shell bash)"

@@ -46,6 +46,11 @@ ForegroundNormal=230,220,190
 ForegroundPositive=148,247,0
 ForegroundVisited=124,183,255
 
+[Colors:Header]
+ForegroundActive=10,17,36
+ForegroundInactive=10,17,36
+ForegroundNormal=10,17,36
+
 [Colors:Selection]
 BackgroundAlternate=197,14,210
 BackgroundNormal=197,14,210
