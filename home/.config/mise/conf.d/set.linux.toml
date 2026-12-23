@@ -9,13 +9,14 @@ builtin = "tool-update"
 
 [tools]
 "aqua:Canop/dysk" = { lazy = true, lazy_bins = ["dysk"], version = "latest" }
+"packslip:github.com/jdx/fnox" = { lazy = true, lazy_bins = "fnox", version = "latest", variant = "lite", workflow = "release.yml" }
 7z = { lazy = true, version = "latest" }
 bat = { lazy = true, version = "latest" }
 bottom = { lazy = true, version = "latest" }
+btop = { lazy = true, version = "latest" }
 dust = { lazy = true, version = "latest" }
 eza = { lazy = true, version = "latest" }
 fd = { lazy = true, version = "latest" }
-"packslip:github.com/jdx/fnox" = { lazy = true, lazy_bins = "fnox", version = "latest", variant = "lite", workflow = "release.yml" }
 gh = { lazy = true, version = "latest" }
 jq = { lazy = true, version = "latest" }
 op = { lazy = true, version = "latest" }
