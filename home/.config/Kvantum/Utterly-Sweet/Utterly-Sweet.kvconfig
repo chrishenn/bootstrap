@@ -405,7 +405,10 @@ frame.expansion=2.7font
 [TitleBar]
 inherits=PanelButtonCommand
 frame=false
-text.color=#0a1124
+text.normal.color=#0a1124
+text.focus.color=#0a1124
+text.normal.inactive.color=#0a1124
+text.focus.inactive.color=#0a1124
 text.margin.top=2
 text.margin.bottom=2
 text.margin.left=2
@@ -413,7 +416,7 @@ text.margin.right=2
 interior.element=titlebar
 indicator.size=16
 indicator.element=mdi
-text.bold=true
+text.bold=false
 text.italic=false
 frame.expansion=2.7font
 
