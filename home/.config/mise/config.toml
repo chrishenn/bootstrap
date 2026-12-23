@@ -39,7 +39,7 @@ GITLAB_HOST = "gitlab.chenn.dev"
 "~/.config/dolphinrc" = { mode = "symlink", variants = [{ os = "linux" }] }
 "~/.config/easyeffects" = {}
 "~/.config/fnox/config.toml" = { mode = "symlink" }
-"~/.config/ghostty" = { mode = "symlink" }
+"~/.config/ghostty" = { mode = "symlink-each" }
 "~/.config/glab-cli" = {}
 "~/.config/input-remapper-2" = {}
 "~/.config/Kvantum" = { mode = "symlink-each" }
