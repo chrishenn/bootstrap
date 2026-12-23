@@ -3,7 +3,7 @@
 # rakuos manual setup steps
 
 function installs {
-	# todo: launching /usr/bin/bash in cosmic term did not set SHELL, needed for pixi installer to work
+	# todo: rakuos bash init does not set SHELL even when bash is set as default system shell
 	export SHELL=/usr/bin/bash
 
 	# mise, uv, pixi, proto, soar, brew

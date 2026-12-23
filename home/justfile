@@ -18,3 +18,7 @@ rack4 cmd=_cmd("/var/home/chris/Projects/homelab/rack4") pty='true':
 [arg("pty", long="pty", short="p")]
 vps0 cmd=_cmd("/home/chris/Projects/homelab/vps0") pty='true':
     just _ssh "chris" {{vps0ip}} "2200" '{{cmd}}' {{pty}}
+
+# system-level stuff
+up:
+    sudo rum system-upgrade
