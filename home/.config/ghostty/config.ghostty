@@ -1,9 +1,9 @@
 # theme = Dark Pastel
 # theme = Dracula+
 # theme = Midnight In Mojave
-theme = Monokai Vivid
+# theme = Monokai Vivid
 # theme = Niji
-# theme = Raycast Dark
+theme = Raycast Dark
 # theme = Vercel
 # theme = Xcode Dark hc
 
@@ -20,13 +20,8 @@ notify-on-command-finish = never
 bell-features = no-system,no-audio,no-attention,no-title,no-border
 scrollback-limit = 1000000000000000000
 
+command = /usr/bin/bash -l
+
 # gtk only
 app-notifications = no-clipboard-copy
 mouse-scroll-multiplier = 3
-
-command = /usr/bin/bash -l
-
-# cat /etc/shells
-# sudo usermod --shell /usr/bin/bash chris
-# chsh -s /usr/bin/bash chris
-# nano /etc/passwd

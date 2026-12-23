@@ -24,7 +24,7 @@ steps {
     }
   }
   ["taplo"] = Builtins.taplo
-  // ["taplo_format"] = Builtins.taplo_format
+  ["taplo_format"] = Builtins.taplo_format
   // ["tombi"] = Builtins.tombi
   // ["tombi_format"] = Builtins.tombi_format
 

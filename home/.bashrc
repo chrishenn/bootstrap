@@ -90,7 +90,7 @@ if ! shopt -oq posix; then
 	fi
 fi
 
-#### user helpers
+#### user stuff
 _exist_cmd() { command -v "$1" >/dev/null 2>&1; }
 _exist_file() { test -f "$1" >/dev/null 2>&1; }
 _exist_dir() { test -d "$1" >/dev/null 2>&1; }
@@ -98,13 +98,6 @@ _path_append() { [[ ":$PATH:" != *":$1:"* ]] && export PATH="$PATH:$1"; }
 _path_prepend() { [[ ":$PATH:" != *":$1:"* ]] && export PATH="$1:$PATH"; }
 _path_remove() { export PATH=$(echo ":$PATH:" | tr ':' '\n' | grep -v "^$1$" | paste -sd ':' - | sed 's/^://;s/:$//'); }
 _path_print() { echo "$PATH" | tr ':' '\n'; }
-
-#### user settings
-# export SHELL=/usr/bin/bash
-# export GTK_MENU_BAR_ACCEL=""
-# export SYSTEMD_PAGER=cat
-# unset SSH_ASKPASS
-# unset SSH_ASKPASS_REQUIRE
 
 _exist_dir "$HOME/.local/bin" && _path_append "$HOME/.local/bin"
 _exist_dir "$HOME/.pixi/bin" && _path_append "$HOME/.pixi/bin"

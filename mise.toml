@@ -1,14 +1,13 @@
 [tools]
 "aqua:owenlamont/ryl" = { lazy = true, lazy_bins = ["ryl"], version = "latest" }
+"github:rustfs/cli" = { lazy = true, lazy_bins = ["rc"], version = "latest" }
+"github:oxc-project/oxc" = { version = "latest", version_prefix = "oxfmt" }
+age = { lazy = true, version = "latest" }
 hk = { lazy = true, version = "latest" }
-node = "latest"
-oxfmt = { lazy = true, version = "latest" }
-pkl = { version = "latest", lazy = true }
+pkl = { lazy = true, version = "latest" }
 rumdl = { lazy = true, version = "latest" }
-shellcheck = "latest"
+shellcheck = { lazy = true, version = "latest" }
 shellharden = { lazy = true, version = "latest" }
 shfmt = { lazy = true, version = "latest" }
 taplo = { lazy = true, version = "latest" }
 tombi = { lazy = true, version = "latest" }
-"github:rustfs/cli" = { lazy = true, lazy_bins = ["rc"], version = "latest" }
-age = "latest"
