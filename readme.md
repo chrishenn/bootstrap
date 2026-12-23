@@ -53,6 +53,7 @@ iex "& {$(irm https://raw.githubusercontent.com/chrishenn/bootstrap/main/init.ps
 
 ## todo
 
+- add pycharm pkl plugin
 - add bootstrap for windows server
 - bootstrap windows with 'mise bootstrap remote'
 - bootstrap vps0 with root user account, setting up 'chris' user and ssh login

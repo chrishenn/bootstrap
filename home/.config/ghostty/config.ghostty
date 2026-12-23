@@ -14,6 +14,7 @@ confirm-close-surface = false
 window-padding-x = 4
 window-padding-balance = true
 cursor-style = block
+# shell-integration = bash
 shell-integration-features = no-cursor
 notify-on-command-finish = never
 bell-features = no-system,no-audio,no-attention,no-title,no-border
@@ -22,3 +23,8 @@ scrollback-limit = 1000000000000000000
 # gtk only
 app-notifications = no-clipboard-copy
 mouse-scroll-multiplier = 3
+
+# cat /etc/shells
+# sudo usermod --shell /usr/bin/bash chris
+# chsh -s /usr/bin/bash chris
+# nano /etc/passwd

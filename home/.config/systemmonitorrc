@@ -1,0 +1,4 @@
+[General]
+hiddenPages=overview.page
+lastVisitedPage=processes.page
+pageOrder=overview.page,processes.page,applications.page,history.page,TempOverview.page,CpuTempDetail.page,GpuDetail.page,CpuClockDetail.page,LoadOverview.page,CpuClockStat.page

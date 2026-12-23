@@ -1,5 +1,8 @@
 # syncthingy user service
 
+[bootstrap.packages]
+"flatpak:com.github.zocker_160.SyncThingy" = "latest"
+
 [bootstrap.linux.systemd.units.syncthingy]
 type = "simple"
 description = "SyncThingy"

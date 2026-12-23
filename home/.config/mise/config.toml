@@ -45,11 +45,7 @@ GITLAB_HOST = "gitlab.chenn.dev"
 "~/.config/nushell/config.nu" = {}
 "~/.config/Proton" = {}
 "~/.config/rc/config.toml" = { mode = "template", depends = ["~/.config/fnox/config.toml"] }
-"~/.config/scoop/config.json" = { mode = "template", depends = [
-  "~/.config/fnox/config.toml",
-], variants = [
-  { os = "windows" },
-] }
+"~/.config/scoop/config.json" = { mode = "template", depends = ["~/.config/fnox/config.toml"], variants = [{ os = "windows" }] }
 "~/.config/soar" = { mode = "symlink" }
 "~/.config/starship/starship.toml" = {}
 "~/.config/tealdeer/config.toml" = {}
