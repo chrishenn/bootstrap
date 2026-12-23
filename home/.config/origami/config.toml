@@ -1,0 +1,45 @@
+[[output]]
+name = "DP-3"
+position = [0, 0]
+mode = "3840x2160@120"
+tearing = true
+
+[[output]]
+name = "DP-4"
+position = [3859, 0]
+mode = "3840x2160@120"
+primary = true
+tearing = true
+
+[decorations]
+style = "cupertino"
+layout = ":minimize,maximize,close"
+titlebar_custom = false
+center_title = false
+
+[effects]
+corner_radius = 8
+blur = true
+animations = false
+
+[windows]
+placement = "smart"
+
+[workspaces]
+count = 2
+fixed = true
+
+[display]
+sticky_edge_strength = 20
+
+[bindings]
+"Super+Down" = "snap bottom"
+"Super+Prior" = "toggle-maximize"
+"Super+Up" = "snap top"
+
+[xwayland]
+control_input = false
+
+[keyboard]
+repeat_delay = 200
+repeat_rate = 50

@@ -1,0 +1,19 @@
+[wallpaper]
+path = "/var/home/chris/.local/share/wallpapers/back.png"
+mode = "fill"
+
+[icons]
+show = false
+show_hidden = true
+
+[overview]
+show_titles = false
+show_icons = false
+
+[power]
+screen_off_ac = 0
+
+[lock]
+idle_minutes = 0
+on_sleep = false
+hour24 = false

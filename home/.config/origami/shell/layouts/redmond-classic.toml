@@ -1,0 +1,80 @@
+id = "redmond-classic"
+name = "Redmond Classic"
+description = "The plain taskbar: applications on the left, the clock on the right."
+
+[[panel]]
+id = "taskbar"
+edge = "bottom"
+size = 32
+floating = false
+margin = 0
+radius = 0
+exclusive = true
+blur = true
+opacity = 0.46
+compact = false
+
+[[panel.applet]]
+id = "start-menu"
+kind = "start-menu"
+zone = "start"
+
+[panel.applet.settings]
+pinned = []
+show_recent = false
+style = "list"
+
+[[panel.applet]]
+id = "task-list"
+kind = "task-list"
+zone = "start"
+
+[panel.applet.settings]
+combine = "never"
+pinned = []
+previews = false
+this_screen = false
+
+[[panel.applet]]
+id = "tray"
+kind = "tray"
+zone = "end"
+
+[[panel.applet]]
+id = "media"
+kind = "media"
+zone = "end"
+
+[[panel.applet]]
+id = "status"
+kind = "status"
+zone = "end"
+
+[panel.applet.settings]
+show_battery = false
+
+[[panel.applet]]
+id = "clock"
+kind = "clock"
+zone = "end"
+
+[panel.applet.settings]
+hour24 = false
+
+[[panel.applet]]
+id = "controls"
+kind = "controls"
+zone = "end"
+
+[panel.applet.settings]
+show_brightness = false
+
+[[panel.applet]]
+id = "tiling"
+kind = "tiling"
+zone = "end"
+
+[[panel.applet]]
+id = "show-desktop"
+kind = "show-desktop"
+zone = "end"
