@@ -1,0 +1,82 @@
+# docker, nvidia, fedora/dnf/rum
+
+[bootstrap.files."/etc/sysctl.d/99-custom.conf"]
+content = """
+net.ipv4.ip_nonlocal_bind=1
+vm.overcommit_memory=1
+fs.inotify.max_user_watches=1014796
+fs.inotify.max_user_instances=1014796
+fs.inotify.max_queued_events=1014796
+net.ipv6.conf.all.disable_ipv6=1
+"""
+
+[bootstrap.files."/etc/yum.repos.d/nvidia-container-toolkit.repo"]
+content = """
+[nvidia-container-toolkit]
+name=nvidia-container-toolkit
+baseurl=https://nvidia.github.io/libnvidia-container/stable/rpm/$basearch
+repo_gpgcheck=1
+gpgcheck=0
+enabled=1
+gpgkey=https://nvidia.github.io/libnvidia-container/gpgkey
+"""
+
+[bootstrap.files."/etc/yum.repos.d/docker-ce.repo"]
+content = """
+[docker-ce-stable]
+name=Docker CE Stable - $basearch
+baseurl=https://download.docker.com/linux/fedora/$releasever/$basearch/stable
+enabled=1
+gpgcheck=1
+gpgkey=https://download.docker.com/linux/fedora/gpg
+includepkgs=containerd.io docker-buildx-plugin docker-ce docker-ce-cli docker-ce-rootless-extras docker-compose-plugin
+"""
+
+[bootstrap.directories."/etc/docker"]
+
+[bootstrap.files."/etc/docker/daemon.json"]
+content = """
+{
+    "registry-mirrors": ["https://zot.henn.dev"],
+    "default-runtime": "nvidia",
+    "runtimes": {
+        "nvidia": {
+            "args": [],
+            "path": "nvidia-container-runtime"
+        }
+    },
+    "log-level": "warn",
+    "log-driver": "json-file",
+    "log-opts": {
+        "max-size": "10m",
+        "max-file": "5"
+    },
+    "default-address-pools": [
+        {
+            "base": "172.16.0.0/12",
+            "size": 24
+        }
+    ]
+}
+"""
+owner = "root"
+group = "root"
+mode = "0644"
+#notify = ["docker"]
+
+#[bootstrap.services]
+#docker = { state = "running", enabled = true, on_change = "reload_or_restart" }
+
+#[bootstrap.hooks.final]
+#run = """
+#sudo sysctl -q --system
+#sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml --quiet
+#"""
+
+#[bootstrap.packages]
+#"dnf:nvidia-container-toolkit" = "latest"
+#"dnf:docker-buildx-plugin" = "latest"
+#"dnf:docker-ce" = "latest"
+#"dnf:docker-ce-cli" = "latest"
+#"dnf:docker-ce-rootless-extras" = "latest"
+#"dnf:docker-compose-plugin" = "latest"

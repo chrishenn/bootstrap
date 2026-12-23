@@ -63,14 +63,15 @@ notify = ["docker"]
 [bootstrap.services]
 docker = { enabled = true, on_change = "reload_or_restart", state = "running" }
 
-[bootstrap.repos]
-"~/Projects/homelab" = { url = "git@github.com:chrishenn/homelab" }
-
 [bootstrap.hooks.final]
 run = """
 sudo sysctl -q --system
 sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml --quiet
 """
+
+[bootstrap.repos]
+"~/Projects/homelab" = { url = "git@github.com:chrishenn/homelab" }
+
 # sudo smbpasswd -e chris
 # pass=$(fnox get CHRIS_PASS)
 # echo -e "${pass}\n${pass}" | sudo smbpasswd -s chris

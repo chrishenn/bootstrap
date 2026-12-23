@@ -34,10 +34,8 @@ adopt = true
 "flatpak:io.github.cboxdoerfer.FSearch" = "latest"
 
 # io
-# rum invoked via dnf not supported on atomics by mise atm
-#"dnf:input-remapper" = "latest"
 "brew-cask:font-fira-code-nerd-font" = "latest"
 "brew-cask:font-jetbrains-mono-nerd-font" = "latest"
 
 [bootstrap.services]
-"input-remapper" = { enabled = true, state = "running" }
+"input-remapper" = { enabled = true, state = "running", masked = false }

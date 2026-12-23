@@ -20,12 +20,20 @@ function installs {
 	brew install --cask \
 		jetbrains-toolbox-linux
 
+	# rum invoked via dnf not supported on atomics by mise atm
 	sudo rum install -y \
 		input-remapper \
 		kvantum \
 		musl-devel \
 		musl-gcc \
-		musl-libc-static
+		musl-libc-static \
+		nvidia-container-toolkit \
+		docker-buildx-plugin \
+		docker-ce \
+		docker-ce-cli \
+		docker-ce-rootless-extras \
+		docker-compose-plugin \
+		containerd.io
 }
 
 function mise_init {
