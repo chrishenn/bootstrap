@@ -85,6 +85,12 @@ git remote set-url --push origin git@github.com:chrishenn/bootstrap.git
 ```
 
 - rakuos
+  - origami
+    - very promising, but not ready yet
+    - xvideo bridge launches silly nonsense window on login
+    - overwrites my themes and dotfiles on login - you can't be doing that, buddy
+    - window title bars are hit and miss - corrupted on konsole, sometimes missing on pycharm
+    - full refresh on my monitors hard-bricks the whole desktop
   - niri
     - pycharm
       - niri desktop/pycharm can't handle changing focus in pycharm properly, esp in the search box, which atm is a bit of a
