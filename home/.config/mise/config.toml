@@ -44,6 +44,7 @@ GITLAB_HOST = "gitlab.chenn.dev"
 "~/.config/input-remapper-2" = {}
 "~/.config/Kvantum" = { mode = "symlink-each" }
 "~/.config/mbx/config.toml" = { mode = "symlink" }
+"~/.config/origami/" = { mode = "symlink-each" }
 "~/.config/mise/" = { mode = "symlink-each" }
 "~/.config/no-show-user-motd" = {}
 "~/.config/nushell/config.nu" = {}

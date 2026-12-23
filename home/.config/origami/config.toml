@@ -1,12 +1,13 @@
 [[output]]
 name = "DP-3"
-position = [0, 0]
+position = [0, 432]
 mode = "3840x2160@120"
 tearing = true
+scale = 1.25
 
 [[output]]
 name = "DP-4"
-position = [3859, 0]
+position = [0, 3072]
 mode = "3840x2160@120"
 primary = true
 tearing = true
