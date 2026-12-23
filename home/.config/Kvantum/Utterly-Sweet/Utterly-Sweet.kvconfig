@@ -85,12 +85,14 @@ dark.color=#0a1124
 mid.color=#0a1124
 highlight.color=#c50ed2
 inactive.highlight.color=#c50ed2
+
 text.color=#e6dcbe
 window.text.color=#e6dcbe
 button.text.color=#e6dcbe
 disabled.text.color=#666a73
 tooltip.text.color=#e6dcbe
 highlight.text.color=#e6dcbe
+
 link.color=#5294e2
 link.visited.color=#7cb7ff
 progress.indicator.text.color=#e6dcbe
@@ -405,22 +407,16 @@ frame.expansion=2.7font
 [TitleBar]
 inherits=PanelButtonCommand
 frame=false
-text.normal.color=#0a1124
-text.focus.color=#0a1124
-text.normal.inactive.color=#0a1124
-text.focus.inactive.color=#0a1124
-text.press.color=#0a1124
-text.toggle.color=#0a1124
-# text.margin.top=2
-# text.margin.bottom=2
-# text.margin.left=2
-# text.margin.right=2
-# interior.element=titlebar
-# indicator.size=16
-# indicator.element=mdi
-# text.bold=false
-# text.italic=false
-# frame.expansion=2.7font
+text.margin.top=2
+text.margin.bottom=2
+text.margin.left=2
+text.margin.right=2
+interior.element=titlebar
+indicator.size=16
+indicator.element=mdi
+text.bold=false
+text.italic=false
+frame.expansion=2.7font
 
 [ComboBox]
 inherits=PanelButtonCommand

@@ -29,6 +29,11 @@ adopt = true
 "brew:parallel" = "latest"
 "brew:trash-cli" = "latest"
 
+# browser/vpn
+"flatpak:com.google.Chrome" = "latest"
+"flatpak:com.protonvpn.www" = "latest"
+"flatpak:com.bitwarden.desktop" = "latest"
+
 # file/note
 "flatpak:md.obsidian.Obsidian" = "latest"
 "flatpak:io.github.cboxdoerfer.FSearch" = "latest"
@@ -40,6 +45,7 @@ adopt = true
 [bootstrap.services]
 "input-remapper" = { enabled = true, state = "running", masked = false }
 
+# default shell: bash
 [bootstrap.files."/etc/default/useradd"]
 content = """
 # Default values for useradd
