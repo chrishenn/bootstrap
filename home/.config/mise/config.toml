@@ -32,13 +32,13 @@ GITLAB_HOST = "gitlab.chenn.dev"
 "~/.config/atuin/config.toml" = {}
 "~/.config/bottom/bottom.toml" = {}
 "~/.config/Code/User" = {}
-"~/.config/dolphinrc" = {}
+"~/.config/dolphinrc" = {mode = "symlink", variants = [{ os = "linux" }]}
 "~/.config/easyeffects" = {}
 "~/.config/fnox/config.toml" = { mode = "symlink" }
 "~/.config/ghostty" = { mode = "symlink" }
 "~/.config/glab-cli" = {}
 "~/.config/input-remapper-2" = {}
-"~/.config/Kvantum" = {}
+"~/.config/Kvantum" = {mode="symlink-each"}
 "~/.config/mbx/config.toml" = { mode = "symlink" }
 "~/.config/mise/" = { mode = "symlink-each" }
 "~/.config/no-show-user-motd" = {}
@@ -56,10 +56,9 @@ GITLAB_HOST = "gitlab.chenn.dev"
 "~/.config/zellij/config.kdl" = {}
 "~/.gitconfig" = { mode = "copy", variants = [{ os = "linux" }] }
 "~/.hushlogin" = {}
-"~/.local/share/color-schemes/UtterlySweet.colors" = {}
+"~/.local/share/color-schemes" = {mode="symlink-each"}
 "~/.local/share/custom_icons" = {}
-"~/.local/share/konsole/Profile 1.profile" = {}
-"~/.local/share/konsole/Utterly-Sweet-Konsole.colorscheme" = {}
+"~/.local/share/konsole" = {mode = "symlink-each"}
 "~/.local/share/plasma-systemmonitor" = {}
 "~/.local/share/wallpapers/back.png" = {}
 "~/.profile" = {}

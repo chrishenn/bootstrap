@@ -2,7 +2,7 @@
 author=Himprakash Deka
 comment=A dark sweetified Kvantum theme with transparency, blur and round borders for UI elements
 x11drag=all
-alt_mnemonic=true
+alt_mnemonic=false
 left_tabs=true
 attach_active_tab=true
 mirror_doc_tabs=true
@@ -405,6 +405,7 @@ frame.expansion=2.7font
 [TitleBar]
 inherits=PanelButtonCommand
 frame=false
+text.color=#0a1124
 text.margin.top=2
 text.margin.bottom=2
 text.margin.left=2

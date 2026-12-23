@@ -78,10 +78,10 @@ package psysonic {
 
 }
 
-package signal {
-  url             = "https://updates.signal.org/desktop/signal-desktop.AppImage"
-  version_command = "curl -qfsSL https://api.github.com/repos/signalapp/signal-desktop/releases/latest | jq -r '.tag_name'"
-}
+## package signal {
+  ## url             = "https://updates.signal.org/desktop/signal-desktop.AppImage"
+  ## version_command = "curl -qfsSL https://api.github.com/repos/signalapp/signal-desktop/releases/latest | jq -r '.tag_name'"
+## }
 
 package stash {
   asset_pattern = "Staaash-Desktop-*-x86_64.AppImage"

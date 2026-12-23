@@ -116,7 +116,7 @@ contrast=4
 [WM]
 activeBackground=10,17,36
 activeBlend=10,17,36
-activeForeground=230,220,190
+activeForeground=10,17,36
 inactiveBackground=10,17,36
 inactiveBlend=10,17,36
-inactiveForeground=102,106,115
+inactiveForeground=10,17,36

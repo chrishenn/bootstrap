@@ -1,3 +1,5 @@
+MenuBar=Disabled
+
 [ContentDisplay]
 DirectorySizeMode=ContentSize
 
@@ -6,6 +8,9 @@ ShowDuplicateHere=false
 ShowMoveToOtherSplitView=false
 ShowSortBy=false
 ShowViewMode=false
+
+[Desktop Entry]
+DefaultProfile=chris.profile
 
 [DetailsMode]
 PreviewSize=32
@@ -33,4 +38,3 @@ warnAboutRisksBeforeActingAsAdmin=false
 
 [PreviewSettings]
 Plugins=appimagethumbnail,audiothumbnail,blenderthumbnail,comicbookthumbnail,cursorthumbnail,djvuthumbnail,ebookthumbnail,exrthumbnail,directorythumbnail,fontthumbnail,imagethumbnail,jpegthumbnail,kraorathumbnail,windowsexethumbnail,windowsimagethumbnail,mobithumbnail,opendocumentthumbnail,gdk-pixbuf-thumbnailer,gsthumbnail,rawthumbnail,librsvg,svgthumbnail,ffmpegthumbs
-soar

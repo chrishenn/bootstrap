@@ -93,5 +93,5 @@ mise reshim --system
 sudo systemctl start pangolin-site
 '''
 
-[tasks.pangolin]
+[tasks.pangolin-status]
 run = 'sudo systemctl --no-pager status pangolin-site'

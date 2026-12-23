@@ -24,6 +24,8 @@ scrollback-limit = 1000000000000000000
 app-notifications = no-clipboard-copy
 mouse-scroll-multiplier = 3
 
+command = /usr/bin/bash -l
+
 # cat /etc/shells
 # sudo usermod --shell /usr/bin/bash chris
 # chsh -s /usr/bin/bash chris
