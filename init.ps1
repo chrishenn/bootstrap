@@ -100,7 +100,11 @@ function init (
 #    # fnox not reliably loading secrets from config into script context, so I use `fnox exec` here
 #    mise exec fnox -- fnox exec -- mise bootstrap --from "$repo" --from-dir "$dir" --skip-dirty --update -y
 
-	mise bootstrap --from "$repo" --from-dir "$dir" --config-dir "$cfg"--skip-dirty --update -y --prompt-vars --force-dotfiles --only dotfiles --save-env
+    # todo: switch on --save-env
+#	mise bootstrap --from "$repo" --from-dir "$dir" --config-dir "$cfg"--skip-dirty --update -y --prompt-vars --force-dotfiles --only dotfiles --save-env
+	# todo: so we apply fnox config dotfiles, then fail to hydrate fnox secrets into env, so dotfiles fails - maybe do fnox get as before?
+    # after this command fails, fnox loads secrets into shell and the following dotfiles apply succeeds
+    mise bootstrap --from "$repo" --from-dir "$dir" --config-dir "$cfg"--skip-dirty --update -y --prompt-vars --force-dotfiles --only dotfiles
     mise i
     (&fnox activate pwsh) | Out-String | Invoke-Expression
     mise bootstrap --from "$repo" --from-dir "$dir" --skip-dirty --update -y
