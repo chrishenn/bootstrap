@@ -6,6 +6,7 @@ download_cache_max_size = "10MB"
 # todo: initial bootstrap should connect as root
 # todo: bootstrap creates the 'chris' user with no password - need to set after
 #   the included snippet to do this is untested
+# probably this solves it: https://github.com/jdx/mise/releases/tag/v2026.12.15 (mise bootstrap remote web1 --initial-user root)
 
 # echo "chris:$VPS0_CHRIS_PASS" | $SSH_ROOT "chpasswd"
 # [bootstrap.remote.hosts.vps0]
