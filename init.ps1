@@ -67,10 +67,9 @@ function init (
             iex "& {$(irm get.scoop.sh -useb)} -RunAsAdmin"
         }
         scoop install mise
-        (&mise activate pwsh) | Out-String | Invoke-Expression
     }
-    mise use -g op fnox
     credentials
+    (&mise activate pwsh) | Out-String | Invoke-Expression
 
     $envs = @()
     if ($env:MISE_ENV) {
@@ -80,7 +79,7 @@ function init (
         $envs += hw_detect
         $envs = $envs | select -unique
     }
-    $envs = $envs | % { "`"" + $_ + "`"" }
+#    $envs = $envs | % { "`"" + $_ + "`"" }
     $envs = $envs -join ","
 
     # --config-dir requires this removed
@@ -91,15 +90,20 @@ function init (
     $repo = "https://github.com/chrishenn/bootstrap.git"
     $dir = "$HOME/Projects/bootstrap"
     $cfg = "home/.config/mise"
-    if ($envs) {
-        $env:MISE_ENV = $envs
-        mise bootstrap --prompt-vars --from "$repo" --from-dir "$dir" --config-dir "$cfg" --update -y --force-dotfiles --only dotfiles --save-env
-    } else {
-        try {ri $env:MISE_ENV} catch {}
-        mise bootstrap --prompt-vars --from "$repo" --from-dir "$dir" --config-dir "$cfg" --update -y --force-dotfiles --only dotfiles
-    }
-    # fnox not reliably loading secrets from config into script context, so I use `fnox exec` here
-    mise exec fnox -- fnox exec -- mise bootstrap --from "$repo" --from-dir "$dir" --skip-dirty --update -y
+#    if ($envs) {
+#        $env:MISE_ENV = $envs
+#        mise bootstrap --prompt-vars --from "$repo" --from-dir "$dir" --config-dir "$cfg" --update -y --force-dotfiles --only dotfiles --save-env
+#    } else {
+#        try {ri $env:MISE_ENV} catch {}
+#        mise bootstrap --prompt-vars --from "$repo" --from-dir "$dir" --config-dir "$cfg" --update -y --force-dotfiles --only dotfiles
+#    }
+#    # fnox not reliably loading secrets from config into script context, so I use `fnox exec` here
+#    mise exec fnox -- fnox exec -- mise bootstrap --from "$repo" --from-dir "$dir" --skip-dirty --update -y
+
+	mise bootstrap --from "$repo" --from-dir "$dir" --config-dir "$cfg"--skip-dirty --update -y --prompt-vars --force-dotfiles --only dotfiles --save-env
+    mise i
+    (&fnox activate pwsh) | Out-String | Invoke-Expression
+    mise bootstrap --from "$repo" --from-dir "$dir" --skip-dirty --update -y
 }
 
 init $hw_auto

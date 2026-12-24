@@ -53,6 +53,7 @@ iex "& {$(irm https://raw.githubusercontent.com/chrishenn/bootstrap/main/init.ps
 
 ## todo
 
+- set the default sshd login shell to pwsh?
 - add pycharm pkl plugin
 - add bootstrap for windows server
 - bootstrap windows with 'mise bootstrap remote'
