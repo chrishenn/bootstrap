@@ -130,3 +130,6 @@ dir = "{{cwd}}"
 alias = "fs"
 description = "fix and sync changes to remote"
 run = [{ task = "fix" }, { task = "sync" }]
+
+[tools]
+just = "latest"
