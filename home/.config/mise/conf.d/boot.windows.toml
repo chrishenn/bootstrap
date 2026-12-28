@@ -63,4 +63,4 @@ run = 'pwsh -c "& ~/.config/mise/conf.d/sshd.ps1"'
 # "scoop:chris/opgui_np" = "latest"
 # "scoop:chris/portable" = "latest"
 # "scoop:chris/ssh" = "latest"
-# "scoop:chris/zen_np" = "latest"
+# "scoop:chris/zen" = "latest"
