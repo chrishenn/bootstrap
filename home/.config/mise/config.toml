@@ -69,7 +69,7 @@ GITLAB_HOST = "gitlab.chenn.dev"
 "~/.local/share/custom_icons" = {}
 "~/.local/share/konsole" = { mode = "symlink-each" }
 "~/.local/share/plasma-systemmonitor" = {}
-"~/.local/share/wallpapers/back.png" = {}
+"~/.local/share/wallpapers/back.png" = { mode = "symlink" }
 "~/.profile" = {}
 "~/.yt-dlp/config" = {}
 "~/.zprofile" = {}
