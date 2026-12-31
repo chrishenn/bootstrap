@@ -29,3 +29,15 @@ yazi = { lazy = true, version = "latest" }
 yq = { lazy = true, version = "latest" }
 zellij = { lazy = true, version = "latest" }
 zoxide = { lazy = true, version = "latest" }
+
+# turn off systemd pager
+[bootstrap.files."/etc/sudoers.d/systemd_pager.sh"]
+content = """
+Defaults env_keep += "SYSTEMD_PAGER"
+"""
+
+[bootstrap.files."/etc/systemd/system.conf.d/systemd_pager.conf"]
+content = """
+[Manager]
+DefaultEnvironment=SYSTEMD_PAGER=cat
+"""
